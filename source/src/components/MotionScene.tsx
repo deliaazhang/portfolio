@@ -516,43 +516,55 @@ const SCENES: Record<string, { C: (p: { s: number }) => ReactNode; durs: number[
 export const hasMotionScene = (slug: string) => slug in SCENES
 
 /** each project's own mark, pinned in the corner so the brand is always there */
-const icon = 'h-[22px] w-[22px] rounded-[6px] object-cover'
+const icon = 'h-[20px] w-[20px] shrink-0 rounded-[5px] object-cover'
+const label = 'text-[12.5px] font-semibold leading-none tracking-[-0.01em]'
 const BADGES: Record<string, ReactNode> = {
-  relay: <img src="logos/relay.webp" alt="Relay" className="h-[17px] w-auto" />,
+  relay: <img src="logos/relay.webp" alt="Relay" className="h-[15px] w-auto" />,
   wehappy: (
     <>
       <img src="logos/wehappy.webp" alt="" className={icon} />
-      <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#ff2a4d]">WeHappy</span>
+      <span className={label} style={{ color: '#ff2a4d' }}>WeHappy</span>
     </>
   ),
   correlation: (
     <>
       <img src="logos/viscog.webp" alt="" className={icon} />
-      <span className="text-[12px] font-medium text-[#1c4f8f]">Visual Cognition Lab</span>
+      <span className={label} style={{ color: '#1c4f8f' }}>Visual Cognition Lab</span>
     </>
   ),
-  arctrail: <img src="logos/arctrail.webp" alt="Arc’Trail" className="h-[38px] w-auto" />,
+  arctrail: (
+    <>
+      <img src="logos/arctrail-bird.webp" alt="" className="h-[18px] w-auto" />
+      <span className="text-[12.5px] uppercase leading-none tracking-[0.08em] text-[#2b2f30]" style={{ fontFamily: '"EB Garamond", serif' }}>Arc’Trail</span>
+    </>
+  ),
   roominate: (
     <>
       <img src="logos/roominate.webp" alt="" className={icon} />
-      <span className="text-[13px] font-semibold text-[#2f7d6a]">roominate</span>
+      <span className={label} style={{ color: '#2f7d6a' }}>roominate</span>
     </>
   ),
-  skintellect: <span className="px-1 font-serif text-[19px] font-normal not-italic leading-none tracking-[-0.01em] text-[#5f7f56]">skintellect</span>,
+  skintellect: (
+    <span className="text-[17px] leading-none tracking-[0.01em] text-[#5f7f56]" style={{ fontFamily: '"EB Garamond", serif', fontStyle: 'normal' }}>skintellect</span>
+  ),
   'herschel-wander': (
-    <span className="flex items-baseline gap-1.5 px-1 leading-none text-[#0b2556]">
-      <span className="font-serif text-[19px] italic">Wander</span>
+    <span className="flex items-baseline gap-1.5 leading-none text-[#0b2556]">
+      <span className="font-serif text-[16px] italic">Wander</span>
       <span className="font-mono text-[8.5px] uppercase tracking-[0.16em]">by Herschel</span>
     </span>
   ),
-  'this-website': <span className="px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">delia zhang <span className="text-ink-faint">/</span> 张蕊舒</span>,
+  'this-website': (
+    <span className="font-mono text-[9.5px] uppercase leading-none tracking-[0.18em] text-ink">
+      delia zhang <span className="text-ink-faint">/</span> 张蕊舒
+    </span>
+  ),
 }
 
 function Badge({ slug }: { slug: string }) {
   const b = BADGES[slug]
   if (!b) return null
   return (
-    <div className="absolute left-[16px] top-[14px] z-50 flex min-h-[34px] items-center gap-2 rounded-full py-1 bg-white/92 px-3 shadow-[0_0_0_1px_rgba(30,30,40,.05),0_8px_20px_-10px_rgba(30,30,50,.4)] backdrop-blur">
+    <div className="absolute left-[16px] top-[14px] z-50 flex h-[32px] items-center gap-[7px] rounded-full bg-white/95 px-[12px] shadow-[0_0_0_1px_rgba(30,30,40,.05),0_8px_20px_-10px_rgba(30,30,50,.4)]">
       {b}
     </div>
   )
