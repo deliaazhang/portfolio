@@ -176,14 +176,14 @@ function Correlation({ s }: { s: number }) {
   const baseA = useMemo(() => noise(70, 3), [])
   const baseB = useMemo(() => noise(70, 11), [])
   const level = 3 + round + (ph === 2 ? 1 : 0)
-  const zoom = ph === 2 ? { s: 1.12, x: R.pick ? -40 : 40, y: -6 } : WIDE
+  const zoom = ph === 2 ? { s: 1.05, x: 0, y: -4 } : WIDE
   return (
     <Camera zoom={zoom}>
-      <div className="absolute left-0 right-0 top-[60px] text-center">
+      <div className="absolute left-0 right-0 top-[72px] text-center">
         <Mono className="text-ink-faint">trial {12 + round * 7} · level {level}</Mono>
         <p className="mt-1 text-[20px] font-semibold tracking-[-0.01em]">Which looks more correlated?</p>
       </div>
-      <div className="absolute left-[80px] right-[80px] top-[132px] grid grid-cols-2 gap-6">
+      <div className="absolute left-[80px] right-[80px] top-[150px] grid grid-cols-2 gap-6">
         <Plot rho={R.a} base={baseA} picked={ph >= 1 && R.pick === 0} label={`r = ${R.a.toFixed(2)}`} show={ph === 2} />
         <Plot rho={R.b} base={baseB} picked={ph >= 1 && R.pick === 1} label={`r = ${R.b.toFixed(2)}`} show={ph === 2} />
       </div>
@@ -199,7 +199,7 @@ function Correlation({ s }: { s: number }) {
           )}
         </AnimatePresence>
       </div>
-      <Pointer x={ph === 0 ? 320 : R.pick ? 470 : 170} y={ph === 0 ? 400 : 250} tap={ph === 1} />
+      <Pointer x={ph === 0 ? 330 : R.pick ? 460 : 180} y={ph === 0 ? 372 : 268} tap={ph === 1} />
     </Camera>
   )
 }
@@ -509,7 +509,7 @@ function WebsiteReal({ s }: { s: number }) {
 const SCENES: Record<string, { C: (p: { s: number }) => ReactNode; durs: number[]; rest: number }> = {
   relay: { C: RelayReal, durs: [1300, 1600, 1500, 1300, 1600, 1200, 1800], rest: 1 },
   wehappy: { C: WeHappyReal, durs: [1000, 1300, 1500, 1800, 1600, 1500], rest: 2 },
-  correlation: { C: Correlation, durs: [1100, 800, 1500, 1100, 800, 1500, 1100, 800, 1500], rest: 2 },
+  correlation: { C: Correlation, durs: [1100, 800, 1500, 1100, 800, 1500, 1100, 800, 1500], rest: 0 },
   arctrail: { C: ArcTrailReal, durs: [1400, 1500, 1800, 1700, 2000], rest: 0 },
   roominate: { C: RoominateReal, durs: [1300, 1100, 1200, 1300, 1800, 1500], rest: 1 },
   skintellect: { C: SkintellectReal, durs: [1100, 1000, 1100, 1800, 2200, 1400], rest: 2 },
