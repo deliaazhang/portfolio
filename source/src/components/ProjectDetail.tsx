@@ -3,6 +3,7 @@ import { motion, useInView, useReducedMotion } from 'motion/react'
 import { projects, type PrototypeKey, type Project } from '../data/projects'
 import { stories } from '../data/caseStudies'
 import { VideoPreview } from './VideoPreview'
+import { MotionScene, hasMotionScene } from './MotionScene'
 import { ProcessBoard } from './ProcessBoard'
 import { ArcTrailMatch } from './prototypes/ArcTrailMatch'
 import { RoominateAlerts } from './prototypes/RoominateAlerts'
@@ -78,7 +79,7 @@ function HeroReel({ project }: { project: Project }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.9, delay: 0.1, ease }}
     >
-      <VideoPreview project={project} playing={inView && !reduce} size="hero" />
+      {hasMotionScene(project.slug) ? <MotionScene slug={project.slug} /> : <VideoPreview project={project} playing={inView && !reduce} size="hero" />}
     </motion.div>
   )
 }

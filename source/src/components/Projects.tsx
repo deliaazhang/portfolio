@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring } from 'motion/react'
 import { projects, type Project } from '../data/projects'
 import { usePreviewPlaying } from './DevicePreview'
 import { VideoPreview } from './VideoPreview'
+import { MotionScene, hasMotionScene } from './MotionScene'
 
 export function SectionLabel({ index, children }: { index: string; children: string }) {
   return (
@@ -66,7 +67,7 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
           className="relative aspect-[16/11] overflow-hidden rounded-[18px] shadow-[0_1px_0_rgba(255,255,255,.8)_inset,0_20px_40px_-28px_rgba(43,42,39,.4)]"
           style={{ background: project.tint }}
         >
-          <VideoPreview project={project} playing={playing} />
+          {hasMotionScene(project.slug) ? <MotionScene slug={project.slug} /> : <VideoPreview project={project} playing={playing} />}
           {/* cursor-following label (desktop) */}
           <motion.span
             className="pointer-events-none absolute left-0 top-0 hidden [@media(pointer:fine)]:block"
