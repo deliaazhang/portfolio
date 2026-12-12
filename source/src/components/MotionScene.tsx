@@ -390,6 +390,7 @@ function ArcTrailReal({ s }: { s: number }) {
 /* ───────────────────────── roominate (real screens) ───────────────────────── */
 function RoominateReal({ s }: { s: number }) {
   // 0 dashboard · 1 alerts · 2 tap clean dishes · 3 lands on roommate · 4 zoom · 5 expenses
+  const live = useContext(Live)
   const A = { x: 120, y: PY, w: PW, h: PH }
   const Bp = { x: 344, y: PY, w: PW, h: PH }
   const a = s === 0 ? 0 : 1
@@ -400,40 +401,45 @@ function RoominateReal({ s }: { s: number }) {
     s <= 2 ? [A.x + A.w * 0.26, A.y + A.h * 0.5] : [Bp.x + Bp.w * 0.3, Bp.y + 172]
   return (
     <Camera zoom={zoom}>
-      <Device x={A.x} splash={SPLASH.roominate}>
-        <Shots srcs={['screens/room-4.webp', 'screens/room-3.webp']} i={a} />
-        <AnimatePresence>
-          {s >= 2 && s <= 3 && (
-            <motion.div {...pop} className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#2f7d6a] px-3 py-1.5 text-[10px] font-medium text-white shadow-lg">
-              ✓ sent anonymously
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Device>
-      <Device x={Bp.x} splash={SPLASH.roominate}>
-        <Shots srcs={['screens/room-5.webp', 'screens/room-6.webp']} i={b} />
-        <AnimatePresence>
-          {s >= 3 && s <= 4 && (
-            <motion.div
-              className="absolute left-2 right-2 top-[70px] rounded-[14px] bg-white/95 p-2.5 shadow-[0_16px_30px_-12px_rgba(20,60,50,.5)]"
-              initial={{ y: -90, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -40, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-            >
-              <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-ink-faint">roominate · now</p>
-              <p className="mt-1 text-[11px] font-semibold">Clean dishes 🍽</p>
-              <p className="text-[9.5px] text-ink-soft">a roommate sent you an alert</p>
-              {s === 4 && (
-                <motion.div {...pop} className="mt-1.5 inline-block rounded-full bg-[#2f7d6a] px-2 py-0.5 text-[9px] font-medium text-white">
-                  👍 on it
-                </motion.div>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Device>
-      <Pointer x={ptr[0]} y={ptr[1]} tap={s === 0 || s === 2 || s === 4} show={s !== 3 && s <= 4} />
+      {/* still: one phone, centred; hover: the roommate’s phone slides out */}
+      <motion.div className="absolute inset-0 z-[3]" initial={false} animate={{ x: live ? 0 : 112 }} transition={{ duration: 0.7, ease }}>
+        <Device x={A.x} splash={SPLASH.roominate}>
+          <Shots srcs={['screens/room-4.webp', 'screens/room-3.webp']} i={a} />
+          <AnimatePresence>
+            {s >= 2 && s <= 3 && (
+              <motion.div {...pop} className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#2f7d6a] px-3 py-1.5 text-[10px] font-medium text-white shadow-lg">
+                ✓ sent anonymously
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Device>
+      </motion.div>
+      <motion.div className="absolute inset-0" initial={false} animate={{ x: live ? 0 : -112, opacity: live ? 1 : 0 }} transition={{ duration: 0.7, ease }}>
+        <Device x={Bp.x} splash={SPLASH.roominate}>
+          <Shots srcs={['screens/room-5.webp', 'screens/room-6.webp']} i={b} />
+          <AnimatePresence>
+            {s >= 3 && s <= 4 && (
+              <motion.div
+                className="absolute left-2 right-2 top-[70px] rounded-[14px] bg-white/95 p-2.5 shadow-[0_16px_30px_-12px_rgba(20,60,50,.5)]"
+                initial={{ y: -90, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -40, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+              >
+                <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-ink-faint">roominate · now</p>
+                <p className="mt-1 text-[11px] font-semibold">Clean dishes 🍽</p>
+                <p className="text-[9.5px] text-ink-soft">a roommate sent you an alert</p>
+                {s === 4 && (
+                  <motion.div {...pop} className="mt-1.5 inline-block rounded-full bg-[#2f7d6a] px-2 py-0.5 text-[9px] font-medium text-white">
+                    👍 on it
+                  </motion.div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </Device>
+      </motion.div>
+      <Pointer x={ptr[0]} y={ptr[1]} tap={s === 0 || s === 2 || s === 4} show={live && s !== 3 && s <= 4} />
     </Camera>
   )
 }
