@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { noise, scatter } from './prototypes/correlation'
 
 /**
@@ -261,15 +261,44 @@ const PH = 384
 const PY = (H - PH) / 2
 
 /** a phone with a thin bezel around a bare screen */
-function Device({ x, y = PY, children, z = 2 }: { x: number; y?: number; children: ReactNode; z?: number }) {
+/** whether the scene is playing (hovered); phones show their launch screen when it isn't */
+const Live = createContext(false)
+
+function Device({ x, y = PY, children, z = 2, splash }: { x: number; y?: number; children: ReactNode; z?: number; splash?: ReactNode }) {
+  const live = useContext(Live)
   return (
     <div
       className="absolute rounded-[30px] bg-[#1d1d22] p-[5px] shadow-[0_30px_60px_-30px_rgba(20,20,40,.6)]"
       style={{ left: x, top: y, width: PW, height: PH, zIndex: z }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[25px] bg-white">{children}</div>
+      <div className="relative h-full w-full overflow-hidden rounded-[25px] bg-white">
+        {children}
+        {splash && (
+          <motion.div
+            className="absolute inset-0 z-20"
+            initial={false}
+            animate={{ opacity: live ? 0 : 1, scale: live ? 1.04 : 1 }}
+            transition={{ duration: live ? 0.45 : 0.3, delay: live ? 0.25 : 0, ease: soft }}
+          >
+            {splash}
+          </motion.div>
+        )}
+      </div>
     </div>
   )
+}
+
+/** launch screens */
+const splashImg = (src: string) => <img src={src} alt="" draggable={false} className="h-full w-full object-cover object-top" />
+const SPLASH = {
+  relay: (
+    <div className="flex h-full w-full flex-col items-center justify-center bg-[#f7f4ee]">
+      <img src="logos/relay.webp" alt="" className="w-[96px]" />
+    </div>
+  ),
+  wehappy: splashImg('screens/wh-1.webp'),
+  roominate: splashImg('screens/room-1.webp'),
+  skintellect: splashImg('screens/skin-1.webp'),
 }
 
 /* ───────────────────────── Relay (real screens) ───────────────────────── */
@@ -291,7 +320,7 @@ function RelayReal({ s }: { s: number }) {
       <Browser {...B} url="relay.to/new">
         <Shots srcs={['relay/compose-0.webp', 'relay/compose-1.webp', 'relay/compose-2.webp']} i={compose} />
       </Browser>
-      <Device x={P.x} z={10}>
+      <Device x={P.x} z={10} splash={SPLASH.relay}>
         <Shots srcs={['relay/screen-0.webp', 'relay/screen-1.webp', 'relay/screen-2.webp', 'relay/screen-3.webp']} i={phone} />
       </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 0 || s === 2 || s === 3 || s === 4} show={s <= 4} />
@@ -316,7 +345,7 @@ function WeHappyReal({ s }: { s: number }) {
       <Browser {...B} url="wehappy.com/打卡">
         <Shots srcs={['screens/ck-1.webp', 'screens/ck-2.webp', 'screens/ck-3.webp']} i={site} scroll={site === 2 && s === 3 ? 6 : 0} />
       </Browser>
-      <Device x={P.x}>
+      <Device x={P.x} splash={SPLASH.wehappy}>
         <Shots srcs={phone} i={s} />
       </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2 || s === 4} />
@@ -371,7 +400,7 @@ function RoominateReal({ s }: { s: number }) {
     s <= 2 ? [A.x + A.w * 0.26, A.y + A.h * 0.5] : [Bp.x + Bp.w * 0.3, Bp.y + 172]
   return (
     <Camera zoom={zoom}>
-      <Device x={A.x}>
+      <Device x={A.x} splash={SPLASH.roominate}>
         <Shots srcs={['screens/room-4.webp', 'screens/room-3.webp']} i={a} />
         <AnimatePresence>
           {s >= 2 && s <= 3 && (
@@ -381,7 +410,7 @@ function RoominateReal({ s }: { s: number }) {
           )}
         </AnimatePresence>
       </Device>
-      <Device x={Bp.x}>
+      <Device x={Bp.x} splash={SPLASH.roominate}>
         <Shots srcs={['screens/room-5.webp', 'screens/room-6.webp']} i={b} />
         <AnimatePresence>
           {s >= 3 && s <= 4 && (
@@ -429,7 +458,7 @@ function SkintellectReal({ s }: { s: number }) {
         />
         <motion.div className="absolute inset-0 bg-[#eef0e6]" animate={{ opacity: s === 3 ? 0 : 0.35 }} transition={{ duration: 0.5 }} />
       </div>
-      <Device x={P.x}>
+      <Device x={P.x} splash={SPLASH.skintellect}>
         <Shots srcs={shots} i={s} scroll={s === 4 ? 8 : 0} />
       </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2} show={s >= 1 && s <= 2} />
@@ -575,45 +604,35 @@ function Badge({ slug }: { slug: string }) {
   )
 }
 
-/** the resting cover: just the project's logo, large, on its tint */
-function Cover({ slug, show }: { slug: string; show: boolean }) {
-  return (
-    <motion.div
-      className="pointer-events-none absolute inset-0 z-[60] flex items-center justify-center"
-      initial={false}
-      animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.96 }}
-      transition={{ duration: show ? 0.45 : 0.3, ease: soft }}
-    >
-      <div className="flex scale-[2.6] items-center gap-[7px]">{BADGES[slug]}</div>
-    </motion.div>
-  )
-}
-
 /**
- * Shows only the logo until you hover (or focus) it, then the app plays from the start.
- * Touch screens have no hover, so there it just stays on the logo.
+ * Sits on its key frame until you hover it, then plays.
+ * While it's still, every phone shows its app's launch screen (the logo); hovering opens the app.
+ * Touch screens have no hover, so there it plays while it's in the middle of the screen.
  */
 export function MotionScene({ slug }: { slug: string }) {
+  const ref = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState(false)
+  const [coarse] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)
+  const inView = useInView(ref, { margin: '-30% 0px -30% 0px' })
   const reduce = useReducedMotion()
   const scene = SCENES[slug]
-  const playing = !!scene && !reduce && hover
-  const s = useSteps(scene?.durs ?? [1000], playing, 0)
+  const playing = !!scene && !reduce && (coarse ? inView : hover)
+  const s = useSteps(scene?.durs ?? [1000], playing, scene?.rest ?? 0)
   if (!scene) return null
   const { C } = scene
   return (
     <div
+      ref={ref}
       className="absolute inset-0"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(false)}
     >
-      <Stage>
-        <motion.div className="absolute inset-0" initial={false} animate={{ opacity: playing ? 1 : 0 }} transition={{ duration: playing ? 0.35 : 0.25 }}>
+      <Live.Provider value={playing}>
+        <Stage>
           <C s={s} />
           <Badge slug={slug} />
-        </motion.div>
-        <Cover slug={slug} show={!playing} />
-      </Stage>
+        </Stage>
+      </Live.Provider>
     </div>
   )
 }
