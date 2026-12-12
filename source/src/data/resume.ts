@@ -17,7 +17,7 @@ export const experience = [
 ]
 
 export const education = [
-  { school: 'University of British Columbia', detail: 'B.A. Cognitive Systems, minor in Data Science · CGPA 3.90/4.33', when: 'Sep 2022 – May 2027' },
+  { school: 'University of British Columbia', detail: 'B.A. Cognitive Systems, minor in Data Science · CGPA 3.90/4.33', when: 'Sep 2022 – May 2028' },
   { school: 'Universitat Pompeu Fabra', detail: 'Study abroad in Barcelona, focusing on business and product management', when: 'Jan 2026 – Mar 2026' },
 ]
 
