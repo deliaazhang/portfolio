@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
  * the pixels sharpen grain by grain, then slowly settle back into pixels.
  * The real text stays in the page so layout, font and screen readers are unchanged.
  */
-export function PixelText({ text, className = '', pixel = 0.036 }: { text: string; className?: string; pixel?: number }) {
+export function PixelText({ text, className = '', pixel = 0.024 }: { text: string; className?: string; pixel?: number }) {
   const wrapRef = useRef<HTMLSpanElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)

@@ -11,9 +11,9 @@ import { site } from '../data/site'
 
 const ease = [0.2, 0.7, 0.2, 1] as const
 
-function Line({ children, delay, className = '' }: { children: ReactNode; delay: number; className?: string }) {
+function Line({ children, delay, className = '', deep = false }: { children: ReactNode; delay: number; className?: string; deep?: boolean }) {
   return (
-    <span className={`-mb-[0.14em] block overflow-hidden pb-[0.14em] ${className}`}>
+    <span className={`block overflow-hidden ${deep ? '-mb-[0.4em] pb-[0.4em]' : '-mb-[0.14em] pb-[0.14em]'} ${className}`}>
       <motion.span
         className="block"
         initial={{ y: '105%' }}
@@ -79,8 +79,8 @@ export function Hero({ delay, cameraAway }: { delay: number; cameraAway: boolean
 
           <h1 className="display text-[clamp(3.3rem,9vw,9.4rem)] text-ink">
             <Line delay={d(0.08)}>I notice the</Line>
-            <Line delay={d(0.2)} className="md:whitespace-nowrap">
-              <PixelText text="little things." className="serif-i text-[1.18em] leading-[0.85] tracking-[0em]" />
+            <Line delay={d(0.2)} deep className="md:whitespace-nowrap">
+              <PixelText text="little things." className="serif-i text-[1.06em] leading-[0.85] tracking-[0em]" />
             </Line>
           </h1>
 
