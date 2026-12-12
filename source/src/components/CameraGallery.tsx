@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, useIsPresent, useReducedMotion, type PanInfo } from 'motion/react'
 import { CameraBack } from './CameraBack'
 import { Keychain } from './Keychain'
 import { LcdOsd } from './Lcd'
@@ -22,6 +22,8 @@ export function CameraGallery({
   onClose: () => void
 }) {
   const reduce = useReducedMotion()
+  // false as soon as the gallery starts closing, so the note can vanish right away
+  const present = useIsPresent()
   const [index, setIndex] = useState(startIndex)
   const [dir, setDir] = useState(1)
   const [shots, setShots] = useState(0)
@@ -187,7 +189,7 @@ export function CameraGallery({
           </motion.div>
 
           {/* message notification */}
-          <div className="mt-5 min-h-[92px] md:absolute md:-right-10 md:-top-14 md:mt-0 md:w-[300px] lg:-right-24" aria-live="polite">
+          <div className={`mt-5 min-h-[92px] md:absolute md:-right-10 md:-top-14 md:mt-0 md:w-[300px] lg:-right-24 ${present ? '' : 'invisible'}`} aria-live="polite">
             <AnimatePresence mode="wait">
               {showNote && (
                 <motion.div
