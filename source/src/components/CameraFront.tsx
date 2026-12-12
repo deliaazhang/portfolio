@@ -111,7 +111,7 @@ export const CameraFront = forwardRef<SVGCircleElement, Props>(function CameraFr
       <circle cx="298" cy="82" r="2" fill="#fff" opacity=".8" />
 
       {/* brand-ish wordmark (personal, not a real brand) */}
-      <text x="296" y="222" fontFamily="IBM Plex Mono, monospace" fontSize="6.5" letterSpacing="1.5" fill="#5f6b7c">
+      <text x="296" y="222" fontFamily="DM Mono, monospace" fontSize="6.5" letterSpacing="1.5" fill="#5f6b7c">
         3.2 MP
       </text>
 
@@ -124,7 +124,7 @@ export const CameraFront = forwardRef<SVGCircleElement, Props>(function CameraFr
         <circle cx="205" cy="146" r="76" fill={url('chrome')} stroke="#7a8594" strokeWidth="1" />
         <circle cx="205" cy="146" r="68" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.5" />
         <circle cx="205" cy="146" r="64" fill={url('barrel')} />
-        <text fontFamily="IBM Plex Mono, monospace" fontSize="6.2" letterSpacing="1.6" fill="#c7ccd4">
+        <text fontFamily="DM Mono, monospace" fontSize="6.2" letterSpacing="1.6" fill="#c7ccd4">
           <textPath href={`#${id('ring')}`}>ZOOM LENS 3× · 5.8–17.4mm 1:2.8–4.9 · LITTLE THINGS OPTICS ·</textPath>
         </text>
         <circle cx="205" cy="146" r="49" fill="#0d1016" stroke="#3b414c" strokeWidth="2" />

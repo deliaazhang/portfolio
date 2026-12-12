@@ -18,8 +18,8 @@
   --color-stamp: #ff8a3d;
 
   --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-cn: "Noto Serif SC", "Songti SC", "STSong", serif;
 }
 

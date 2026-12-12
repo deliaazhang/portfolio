@@ -75,14 +75,14 @@ export function CameraBack({
         <rect x="26" y="38" width="258" height="184" rx="14" fill={url('bezel')} />
         <rect x="27.5" y="39.5" width="255" height="181" rx="13" fill="none" stroke="#fff" strokeOpacity=".12" />
         <rect x="40" y="52" width="230" height="156" rx="4" fill="#0b0d10" />
-        <text x="40" y="236" fontFamily="IBM Plex Mono, monospace" fontSize="6.5" letterSpacing="1.8" fill="#5f6b7c">
+        <text x="40" y="236" fontFamily="DM Mono, monospace" fontSize="6.5" letterSpacing="1.8" fill="#5f6b7c">
           2.0" LCD · DZ-01
         </text>
 
         {/* zoom rocker */}
         <rect x="302" y="44" width="68" height="20" rx="10" fill={url('chrome')} stroke="#8793a1" />
-        <text x="312" y="57" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#4b5566">W</text>
-        <text x="354" y="57" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#4b5566">T</text>
+        <text x="312" y="57" fontFamily="DM Mono, monospace" fontSize="7" fill="#4b5566">W</text>
+        <text x="354" y="57" fontFamily="DM Mono, monospace" fontSize="7" fill="#4b5566">T</text>
         <path d="M325 54 H347" stroke="#8793a1" strokeWidth="1" />
 
         {/* play + menu */}
@@ -90,8 +90,8 @@ export function CameraBack({
         <path d="M311 86 L318 90 L311 94Z" fill="#4f6d94" />
         <circle cx="358" cy="90" r="9" fill={url('chrome')} stroke="#8793a1" />
         <path d="M353 87 H363 M353 90 H363 M353 93 H363" stroke="#4b5566" strokeWidth="1.2" />
-        <text x="304" y="111" fontFamily="IBM Plex Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">PLAY</text>
-        <text x="348" y="111" fontFamily="IBM Plex Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">MENU</text>
+        <text x="304" y="111" fontFamily="DM Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">PLAY</text>
+        <text x="348" y="111" fontFamily="DM Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">MENU</text>
 
         {/* d-pad */}
         <circle cx="336" cy="156" r="40" fill="#b3c0cf" opacity=".6" />
@@ -107,13 +107,13 @@ export function CameraBack({
         />
         <path d="M336 126 L331 133 L341 133Z M336 186 L331 179 L341 179Z" fill="#4b5566" opacity=".7" />
         <circle cx="336" cy="156" r="14" fill="#e9edf2" stroke="#8793a1" />
-        <text x="329" y="159" fontFamily="IBM Plex Mono, monospace" fontSize="7" fill="#4b5566">OK</text>
+        <text x="329" y="159" fontFamily="DM Mono, monospace" fontSize="7" fill="#4b5566">OK</text>
 
         {/* bottom buttons */}
         <rect x="304" y="206" width="28" height="11" rx="5.5" fill={url('chrome')} stroke="#8793a1" />
         <rect x="342" y="206" width="28" height="11" rx="5.5" fill={url('chrome')} stroke="#8793a1" />
-        <text x="309" y="229" fontFamily="IBM Plex Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">DISP</text>
-        <text x="348" y="229" fontFamily="IBM Plex Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">FUNC</text>
+        <text x="309" y="229" fontFamily="DM Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">DISP</text>
+        <text x="348" y="229" fontFamily="DM Mono, monospace" fontSize="5.5" letterSpacing="1" fill="#5f6b7c">FUNC</text>
         <circle cx="296" cy="44" r="2.2" fill="#7fd27f" />
       </svg>
 
