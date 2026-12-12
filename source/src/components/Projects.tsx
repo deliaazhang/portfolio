@@ -24,11 +24,43 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
   const sx = useSpring(mx, { stiffness: 400, damping: 32 })
   const sy = useSpring(my, { stiffness: 400, damping: 32 })
 
+  const pillRef = useRef<HTMLSpanElement>(null)
+  /** cursor position inside the preview, kept far enough from the edges that the pill never gets cut off */
+  const spot = (e: PointerEvent) => {
+    const r = previewRef.current?.getBoundingClientRect()
+    if (!r) return null
+    const pw = (pillRef.current?.offsetWidth ?? 140) / 2 + 10
+    const ph = (pillRef.current?.offsetHeight ?? 34) / 2 + 10
+    const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), Math.max(lo, hi))
+    return [clamp(e.clientX - r.left, pw, r.width - pw), clamp(e.clientY - r.top, ph, r.height - ph)] as const
+  }
+  const [overImage, setOverImage] = useState(false)
+  const inImage = (e: PointerEvent) => {
+    const r = previewRef.current?.getBoundingClientRect()
+    return !!r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+  }
   const move = (e: PointerEvent) => {
-    const r = ref.current?.getBoundingClientRect()
-    if (!r) return
-    mx.set(e.clientX - r.left)
-    my.set(e.clientY - r.top)
+    const p = spot(e)
+    if (!p) return
+    const inside = inImage(e)
+    if (inside && !overImage) {
+      mx.jump(p[0])
+      my.jump(p[1])
+      sx.jump(p[0])
+      sy.jump(p[1])
+    }
+    setOverImage(inside)
+    mx.set(p[0])
+    my.set(p[1])
+  }
+  /** start the pill right under the cursor instead of springing in from wherever it last was */
+  const enter = (e: PointerEvent) => {
+    const p = spot(e)
+    if (!p) return
+    mx.jump(p[0])
+    my.jump(p[1])
+    sx.jump(p[0])
+    sy.jump(p[1])
   }
 
   return (
@@ -47,6 +79,8 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
           onOpen(project.slug)
         }}
         onPointerEnter={(e) => {
+          enter(e)
+          setOverImage(inImage(e))
           setHover(true)
           bind.onPointerEnter(e)
         }}
@@ -74,8 +108,9 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
             style={{ x: sx, y: sy }}
           >
             <motion.span
+              ref={pillRef}
               className="flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-paper"
-              animate={{ opacity: hover ? 1 : 0, scale: hover ? 1 : 0.6 }}
+              animate={{ opacity: hover && overImage ? 1 : 0, scale: hover && overImage ? 1 : 0.6 }}
               transition={{ duration: 0.2 }}
             >
               view project <span aria-hidden>↗</span>
