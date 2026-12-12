@@ -179,15 +179,15 @@ function Correlation({ s }: { s: number }) {
   const zoom = ph === 2 ? { s: 1.12, x: R.pick ? -40 : 40, y: -6 } : WIDE
   return (
     <Camera zoom={zoom}>
-      <div className="absolute left-0 right-0 top-[34px] text-center">
+      <div className="absolute left-0 right-0 top-[60px] text-center">
         <Mono className="text-ink-faint">trial {12 + round * 7} · level {level}</Mono>
         <p className="mt-1 text-[20px] font-semibold tracking-[-0.01em]">Which looks more correlated?</p>
       </div>
-      <div className="absolute left-[56px] right-[56px] top-[110px] grid grid-cols-2 gap-6">
+      <div className="absolute left-[80px] right-[80px] top-[132px] grid grid-cols-2 gap-6">
         <Plot rho={R.a} base={baseA} picked={ph >= 1 && R.pick === 0} label={`r = ${R.a.toFixed(2)}`} show={ph === 2} />
         <Plot rho={R.b} base={baseB} picked={ph >= 1 && R.pick === 1} label={`r = ${R.b.toFixed(2)}`} show={ph === 2} />
       </div>
-      <div className="absolute bottom-[34px] left-1/2 flex -translate-x-1/2 items-center gap-3">
+      <div className="absolute bottom-[26px] left-1/2 flex -translate-x-1/2 items-center gap-3">
         <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/70">
           <motion.div className="h-full rounded-full bg-[#2a78d6]" animate={{ width: `${(level / 8) * 100}%` }} transition={{ duration: 0.6, ease }} />
         </div>
@@ -322,7 +322,7 @@ function WeHappyReal({ s }: { s: number }) {
 /* ───────────────────────── Arc'Trail (real screens) ───────────────────────── */
 function ArcTrailReal({ s }: { s: number }) {
   // 0 home · 1 collaborations · 2 create account (zoom) · 3 collaborators · 4 how it works card
-  const B = { x: 34, y: 34, w: 500, h: 320 }
+  const B = { x: 70, y: 60, w: 500, h: 320 }
   const shots = ['screens/arc-1.webp', 'screens/arc-2.webp', 'screens/arc-4.webp', 'screens/arc-3.webp', 'screens/arc-3.webp']
   const zoom = s === 2 ? zoomTo(B.x + B.w * 0.72, B.y + BAR + B.h * 0.45, 1.35) : s === 3 ? zoomTo(B.x + B.w * 0.5, B.y + BAR + B.h * 0.45, 1.12) : WIDE
   const ptr: [number, number] =
@@ -470,7 +470,7 @@ function HerschelReal({ s }: { s: number }) {
 /* ───────────────────────── This Website (real screens) ───────────────────────── */
 function WebsiteReal({ s }: { s: number }) {
   // 0 entrance · 1 hero · 2 sketch ↔ build wipe (zoom) · 3 projects · 4 gallery
-  const B = { x: 60, y: 40, w: 520, h: 325 }
+  const B = { x: 60, y: 60, w: 520, h: 325 }
   const live = s === 0 ? 0 : s <= 2 ? 1 : s === 3 ? 2 : 3
   const sketch = 'site/sketch-hero.webp'
   const wipe = s === 2
@@ -515,19 +515,74 @@ const SCENES: Record<string, { C: (p: { s: number }) => ReactNode; durs: number[
 
 export const hasMotionScene = (slug: string) => slug in SCENES
 
-/** plays while it's on screen; reduced motion shows the key frame */
+/** each project's own mark, pinned in the corner so the brand is always there */
+const icon = 'h-[22px] w-[22px] rounded-[6px] object-cover'
+const BADGES: Record<string, ReactNode> = {
+  relay: <img src="logos/relay.webp" alt="Relay" className="h-[17px] w-auto" />,
+  wehappy: (
+    <>
+      <img src="logos/wehappy.webp" alt="" className={icon} />
+      <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#ff2a4d]">WeHappy</span>
+    </>
+  ),
+  correlation: (
+    <>
+      <img src="logos/viscog.webp" alt="" className={icon} />
+      <span className="text-[12px] font-medium text-[#1c4f8f]">Visual Cognition Lab</span>
+    </>
+  ),
+  arctrail: <img src="logos/arctrail.webp" alt="Arc’Trail" className="h-[38px] w-auto" />,
+  roominate: (
+    <>
+      <img src="logos/roominate.webp" alt="" className={icon} />
+      <span className="text-[13px] font-semibold text-[#2f7d6a]">roominate</span>
+    </>
+  ),
+  skintellect: <span className="px-1 font-serif text-[19px] font-normal not-italic leading-none tracking-[-0.01em] text-[#5f7f56]">skintellect</span>,
+  'herschel-wander': (
+    <span className="flex items-baseline gap-1.5 px-1 leading-none text-[#0b2556]">
+      <span className="font-serif text-[19px] italic">Wander</span>
+      <span className="font-mono text-[8.5px] uppercase tracking-[0.16em]">by Herschel</span>
+    </span>
+  ),
+  'this-website': <span className="px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink">delia zhang <span className="text-ink-faint">/</span> 张蕊舒</span>,
+}
+
+function Badge({ slug }: { slug: string }) {
+  const b = BADGES[slug]
+  if (!b) return null
+  return (
+    <div className="absolute left-[16px] top-[14px] z-50 flex min-h-[34px] items-center gap-2 rounded-full py-1 bg-white/92 px-3 shadow-[0_0_0_1px_rgba(30,30,40,.05),0_8px_20px_-10px_rgba(30,30,50,.4)] backdrop-blur">
+      {b}
+    </div>
+  )
+}
+
+/**
+ * Sits on its key frame until you hover (or focus) it, then plays.
+ * Touch screens have no hover, so there it plays while it's in the middle of the screen.
+ */
 export function MotionScene({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: 0.4 })
+  const [hover, setHover] = useState(false)
+  const [coarse] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)
+  const inView = useInView(ref, { margin: '-30% 0px -30% 0px' })
   const reduce = useReducedMotion()
   const scene = SCENES[slug]
-  const s = useSteps(scene?.durs ?? [1000], !!scene && inView && !reduce, scene?.rest ?? 0)
+  const playing = !!scene && !reduce && (coarse ? inView : hover)
+  const s = useSteps(scene?.durs ?? [1000], playing, scene?.rest ?? 0)
   if (!scene) return null
   const { C } = scene
   return (
-    <div ref={ref} className="absolute inset-0">
+    <div
+      ref={ref}
+      className="absolute inset-0"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(false)}
+    >
       <Stage>
         <C s={s} />
+        <Badge slug={slug} />
       </Stage>
     </div>
   )
