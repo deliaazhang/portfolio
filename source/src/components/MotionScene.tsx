@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { noise, scatter } from './prototypes/correlation'
 
 /**
@@ -575,31 +575,44 @@ function Badge({ slug }: { slug: string }) {
   )
 }
 
+/** the resting cover: just the project's logo, large, on its tint */
+function Cover({ slug, show }: { slug: string; show: boolean }) {
+  return (
+    <motion.div
+      className="pointer-events-none absolute inset-0 z-[60] flex items-center justify-center"
+      initial={false}
+      animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.96 }}
+      transition={{ duration: show ? 0.45 : 0.3, ease: soft }}
+    >
+      <div className="flex scale-[2.6] items-center gap-[7px]">{BADGES[slug]}</div>
+    </motion.div>
+  )
+}
+
 /**
- * Sits on its key frame until you hover (or focus) it, then plays.
- * Touch screens have no hover, so there it plays while it's in the middle of the screen.
+ * Shows only the logo until you hover (or focus) it, then the app plays from the start.
+ * Touch screens have no hover, so there it just stays on the logo.
  */
 export function MotionScene({ slug }: { slug: string }) {
-  const ref = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState(false)
-  const [coarse] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches)
-  const inView = useInView(ref, { margin: '-30% 0px -30% 0px' })
   const reduce = useReducedMotion()
   const scene = SCENES[slug]
-  const playing = !!scene && !reduce && (coarse ? inView : hover)
-  const s = useSteps(scene?.durs ?? [1000], playing, scene?.rest ?? 0)
+  const playing = !!scene && !reduce && hover
+  const s = useSteps(scene?.durs ?? [1000], playing, 0)
   if (!scene) return null
   const { C } = scene
   return (
     <div
-      ref={ref}
       className="absolute inset-0"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)}
       onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(false)}
     >
       <Stage>
-        <C s={s} />
-        <Badge slug={slug} />
+        <motion.div className="absolute inset-0" initial={false} animate={{ opacity: playing ? 1 : 0 }} transition={{ duration: playing ? 0.35 : 0.25 }}>
+          <C s={s} />
+          <Badge slug={slug} />
+        </motion.div>
+        <Cover slug={slug} show={!playing} />
       </Stage>
     </div>
   )
