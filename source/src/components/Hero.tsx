@@ -90,7 +90,7 @@ export function Hero({ delay, cameraAway }: { delay: number; cameraAway: boolean
             className="mt-8 max-w-[30rem] sm:mt-10"
           >
             <p className="text-[1.08rem] leading-relaxed text-ink-soft sm:text-[1.2rem]">
-              Through design and data, I explore the world around me and find meaning in the little things.
+              I love design, data, and figuring out how people think. Also matcha.
             </p>
             <p className="mt-5 font-mono text-[0.78rem] tracking-wide text-ink-soft">
               ux/ui designer · cognitive systems + data science @ ubc

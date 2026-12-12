@@ -1,9 +1,7 @@
 /**
  * ✎ The story behind each project, shown on its case-study page.
  *
- * These are DRAFTS written from the process notes in your portfolio slides.
- * Rewrite them in your own words, especially the decisions and reflections,
- * since only you know the real reasons behind each choice.
+ * Written casually on purpose, keep it sounding like me.
  */
 export type Decision = {
   /** the question you had to answer */
@@ -30,275 +28,275 @@ export const stories: Record<string, Story> = {
   'this-website': {
     tags: ['web design', 'vibe coding', 'Claude Code', 'Lovable'],
     tldr: [
-      'This portfolio started as a pencil sketch: a camera and a matcha you click to enter, graph paper, a clickable camera full of photos, and a grid of projects.',
-      'I fed those lo-fi wireframes into Lovable to get the design, then used Claude Code to host it on GitHub and push it to my website.',
+      'This site started as a pencil sketch. A camera and a matcha you click to get in, graph paper, a camera full of my photos, and a grid of projects.',
+      'I fed my lo-fi wireframes into Lovable to get the design, then used Claude Code to host it on GitHub and push it to my website!!',
     ],
     origin: [
-      'Most portfolio templates looked the same, and none of them felt personal. I wanted visitors to feel like they were discovering a few of my favourite things.',
-      'So before touching any tools I sketched the whole flow on paper, and brainstormed words that describe me around a self-portrait.',
+      'Every portfolio template I found looked kind of the same and none of them felt like me. I wanted it to feel like you were going through a few of my favourite things.',
+      'So I started on paper. I sketched the whole flow and wrote down words that describe me around a little self-portrait.',
     ],
     questions: [
-      'How do I make the first few seconds feel personal?',
-      'How do I show personality without hiding the work?',
-      'Can I build something this custom without coding every line myself?',
+      'How do I make the first few seconds feel like me?',
+      'How do I add personality without hiding the actual work?',
+      'Can I build something this custom without coding every single line myself?',
     ],
     decisions: [
       {
         question: 'Template or from scratch?',
-        choice: 'From my own sketch.',
-        why: 'Starting from paper kept the ideas mine. The tools helped me build it, but the layout and the little details came from the sketch.',
+        choice: 'My own sketch.',
+        why: 'Starting on paper kept it mine. The tools helped me build it but the layout and little details all came from the sketch.',
       },
       {
         question: 'How do people get in?',
-        choice: 'Click a camera to enter.',
-        why: 'Photography is a big part of who I am, so the camera became the doorway, with a shutter sound and an iris that opens into the site.',
+        choice: 'You click a camera.',
+        why: 'I take photos all the time so the camera felt right as the way in. It has a shutter sound and everything.',
       },
       {
-        question: 'Words or objects for the About page?',
-        choice: 'A pegboard of things I love.',
-        why: 'The word cloud around my portrait felt crowded on screen. Real objects like polaroids, photocards and a lightstick say more with less.',
+        question: 'Words or objects for the about page?',
+        choice: 'A pegboard of stuff I love.',
+        why: 'The word cloud around my portrait looked way too crowded on screen. Polaroids, photocards and a lightstick say a lot more.',
       },
       {
-        question: 'How do I go from design to a real website?',
+        question: 'How do I get from design to a real website?',
         choice: 'Lovable for the design, Claude Code for hosting.',
-        why: 'Lovable turned my wireframes into a design quickly. Claude Code then put it on GitHub and pushed it live, so every update reaches my website in minutes.',
+        why: 'Lovable turned my wireframes into a design really fast. Then Claude Code put it on GitHub and pushed it live, so when I change something it shows up on my site in a few minutes.',
       },
     ],
     reflections: [
-      'Vibe coding still needs a clear design vision; the sketch did most of the deciding.',
-      'Small details, like a shutter sound or a swinging keychain, are what make it feel like mine.',
+      'Vibe coding still needs you to know what you want. My sketch made most of the decisions.',
+      'The tiny things like the shutter sound and the swinging keychains are what make it feel like mine.',
     ],
   },
   wehappy: {
     tags: ['product design', 'internship', 'community', 'web design'],
     tldr: [
-      'WeHappy is a bilingual social and lifestyle app for Chinese communities around the world. During my internship at HappyVV I worked on four separate projects: an app redesign, a website redesign for Western audiences, a Discord analysis that shaped WeHappy’s community feature, and a 打卡 city check-in app.',
-      'I analyzed how Discord organizes communities so the team could design WeHappy’s own version. That feature is now in the live app.',
+      'WeHappy is a bilingual social app for Chinese communities around the world. At my internship at HappyVV I worked on four things: an app redesign, a website redesign for Western users, a Discord analysis for WeHappy’s community feature, and a 打卡 city check-in app.',
+      'I broke down how Discord organizes communities so the team could design our own version, and that feature is in the live app now!',
     ],
     origin: [
-      'WeHappy already had messaging, group chats and a feed, but a single group chat can only hold so much. Interest-based communities needed more structure: separate spaces, roles and events.',
-      'Discord does this well, so before designing anything we needed to understand exactly how it works, from long-press menus to member roles and search.',
+      'WeHappy already had messages, group chats and a feed, but one group chat can only do so much. Interest-based communities needed more: separate channels, roles and events.',
+      'Discord is really good at this, so before designing anything we wanted to understand exactly how it works, down to the long-press menus, roles and search.',
     ],
     questions: [
-      'How does Discord keep large communities organized?',
-      'Which of those patterns actually suit WeHappy’s users?',
-      'How do we explain WeHappy to someone who has never heard of it?',
+      'How does Discord keep huge communities organized?',
+      'Which of those patterns actually make sense for our users?',
+      'How do you explain WeHappy to someone who’s never heard of it?',
     ],
     decisions: [
       {
-        question: 'Design straight away, or study Discord first?',
-        choice: 'Map every Discord flow first, in one Figma board.',
-        why: 'Messages, images, links, PDFs, apps, member profiles, events and search each behave differently. A shared map gave designers and engineers the same reference before anyone built anything.',
+        question: 'Start designing, or study Discord first?',
+        choice: 'Map out every Discord flow first, all in one Figma board.',
+        why: 'Messages, images, links, PDFs, profiles, events and search all work differently. Having one map meant the designers and engineers were looking at the same thing before anyone built anything.',
       },
       {
-        question: 'Copy Discord, or adapt it?',
-        choice: 'Adapt the patterns that fit WeHappy’s communities.',
-        why: 'WeHappy’s users and content are different, so the goal was to borrow structure, not to clone another product.',
+        question: 'Copy Discord or adapt it?',
+        choice: 'Adapt the parts that fit.',
+        why: 'Our users and content are pretty different, so we borrowed the structure instead of cloning the whole thing.',
       },
       {
         question: 'What should the Western website lead with?',
         choice: 'What the app does, in plain English, styled like chat bubbles.',
-        why: 'New visitors need to understand the product in seconds. Echoing the app’s own messages shows the experience instead of just describing it.',
+        why: 'New people need to get it in a few seconds. Making it look like the app’s messages shows them what it feels like instead of just telling them.',
       },
       {
         question: 'How do we get people exploring their city?',
-        choice: 'A 打卡 site with check-in progress for each city.',
-        why: 'Seeing “3/10 checked in” turns exploring into a small goal and gives people a reason to come back.',
+        choice: 'A 打卡 site that tracks check-ins for each city.',
+        why: 'Seeing “3/10 checked in” makes it feel like a little goal and gives you a reason to come back.',
       },
     ],
     reflections: [
-      'Seeing analysis I did turn into a feature in a real app, used by real people, was the highlight of my internship.',
-      'Designing for two languages and two audiences taught me to check every assumption about what is “obvious”.',
+      'Seeing something I analyzed turn into a real feature that real people use was my favourite part of the internship.',
+      'Designing in two languages for two audiences made me realize a lot of things I thought were “obvious” really aren’t.',
     ],
   },
 
   correlation: {
     tags: ['research', 'data visualization', 'HCI'],
     tldr: [
-      'At UBC’s Visual Cognition Lab I worked on the Correlation Project, which studies how people perceive correlation in scatterplots.',
-      'I worked on a condition about point opacity: whether making dots more or less transparent changes how precisely people judge correlation. I helped run participant sessions and organize the results.',
+      'At UBC’s Visual Cognition Lab I worked on the Correlation Project, which looks at how people see correlation in scatterplots.',
+      'My part was the opacity condition: does making the dots more or less see-through change how well people judge correlation? I helped run participant sessions and organize the results.',
     ],
     origin: [
-      'Scatterplots are one of the most common charts, and we often assume people read them accurately. Research shows our sense of correlation is predictable but not perfect.',
-      'Designers change how points look all the time, for example making them transparent so overlapping dots stay visible. The question is whether that design choice quietly changes what people see.',
+      'Scatterplots are everywhere and we kind of assume people read them correctly. Turns out our sense of correlation is pretty predictable, but it’s not perfect.',
+      'Designers change how dots look all the time, like making them transparent so overlapping points still show up. We wanted to know if that actually changes what people see.',
     ],
     questions: [
       'Do more transparent dots make correlation harder to see?',
-      'Is the effect the same at low and high correlations?',
-      'How do we stop the order of conditions from biasing the results?',
+      'Is it the same at low and high correlations?',
+      'How do we make sure the order people do things in doesn’t mess up the results?',
     ],
     decisions: [
       {
-        question: 'Why study opacity?',
-        choice: 'Test a design choice people make every day.',
-        why: 'Transparency is a common fix for overlapping points, so it matters whether it changes how people read the chart.',
+        question: 'Why opacity?',
+        choice: 'It’s something designers do every day.',
+        why: 'Transparency is the go-to fix for overlapping dots, so it’s worth knowing if it changes how people read the chart.',
       },
       {
-        question: 'How do we measure “seeing correlation”?',
+        question: 'How do you measure “seeing correlation”?',
         choice: 'Two tasks: estimation and discrimination (JND).',
-        why: 'Estimation shows how accurate people are; discrimination shows how small a difference they can notice. Together they separate accuracy from precision.',
+        why: 'Estimation tells us how accurate people are, and discrimination tells us how small of a difference they can notice. Together you get accuracy and precision separately.',
       },
       {
         question: 'How do we avoid order effects?',
-        choice: 'Counterbalance by rotating which condition each participant starts with.',
-        why: 'People tend to do worst on their first condition and best on their last. Rotating the order stops any one condition from always getting the worst data.',
+        choice: 'Counterbalance, so people start on different conditions.',
+        why: 'People usually do worst on whatever they do first and best on whatever they do last. Rotating the order means no condition always gets stuck with the worst data.',
       },
     ],
     reflections: [
-      'Small design choices like point opacity can be tested rigorously instead of guessed at.',
-      'Research rewards patience and care: most of the work is making sure the data can be trusted.',
+      'You can actually test small design choices like dot opacity instead of just guessing.',
+      'Research takes a lot of patience. Most of the work is making sure the data is actually good.',
     ],
   },
 
   arctrail: {
     tags: ['UX/UI design', 'community', 'web app', 'branding'],
     tldr: [
-      'Arc’teryx’s community is full of ambassadors, partners and grant recipients doing great work outdoors, but they rarely find each other. Arc’Trail matches them by what they bring and what they need, so meaningful collaboration doesn’t depend on luck or social media.',
-      'Over a 24-hour hackathon I designed the UX/UI and the nature-inspired visual brand. The prototype won Best Beginner Team at youCode 2025.',
+      'Arc’teryx has so many ambassadors, partners and grant recipients doing cool stuff outdoors, but they barely ever find each other. Arc’Trail matches them based on what they can offer and what they need, so working together doesn’t come down to luck or social media.',
+      'In 24 hours I designed the UX/UI and the nature-y visual brand, and we won Best Beginner Team at youCode 2025!',
     ],
     origin: [
-      'The challenge came from Arc’teryx: help community members connect, share resources and collaborate, without leaning on traditional social media.',
-      'When we looked at Arc’teryx’s values and at how existing social platforms work, the gap was clear. Feeds are good at showing who is popular, and bad at showing who could actually help you. Connection stays on the surface.',
+      'The challenge from Arc’teryx was to help community members connect, share resources and work together without relying on regular social media.',
+      'Looking at Arc’teryx’s values next to how social apps work, the gap was pretty clear. Feeds show you who’s popular, not who could actually help you.',
     ],
     questions: [
-      'What makes two community groups a good match, beyond follower counts?',
-      'How can a profile show what someone offers and what they need at a glance?',
+      'What makes two groups a good match, besides follower count?',
+      'How can a profile show what someone offers and needs right away?',
       'What would make someone comfortable reaching out to a group they’ve never met?',
     ],
     decisions: [
       {
-        question: 'Should people be matched on popularity or on fit?',
+        question: 'Match people on popularity or on fit?',
         choice: 'Every profile shows strengths and needs side by side.',
-        why: 'The problem we found with social platforms was surface-level connection. Pairing what one group can offer with what another needs makes the reason to connect obvious.',
+        why: 'Putting what one group offers next to what another group needs makes the reason to connect super obvious.',
       },
       {
-        question: 'An open feed, or suggestions?',
-        choice: 'Personalized collaboration suggestions, matched on shared values and goals.',
-        why: 'Our goal was peer-to-peer support, not another social feed. Suggestions keep the focus on finding the right people rather than scrolling.',
+        question: 'A feed or suggestions?',
+        choice: 'Personalized suggestions based on shared values and goals.',
+        why: 'We didn’t want to make another social feed. Suggestions keep it about finding the right people, not scrolling.',
       },
       {
-        question: 'How should it feel to use?',
-        choice: 'Misty mountains, a muted palette and generous space, true to Arc’teryx.',
-        why: 'We wanted it to feel like part of the Arc’teryx world, so the brand guided the visual direction from the first sketches.',
+        question: 'How should it feel?',
+        choice: 'Misty mountains, muted colours and lots of space, like Arc’teryx.',
+        why: 'We wanted it to feel like it belonged in the Arc’teryx world, so their brand guided the look from the first sketch.',
       },
     ],
     reflections: [
-      'Designing on a 24-hour clock meant making decisions quickly and keeping the team aligned on why.',
-      'It was my first time working with Supabase and JavaScript alongside a design file.',
+      'With only 24 hours we had to decide things fast and keep everyone on the same page about why.',
+      'It was my first time using Supabase and JavaScript next to a design file.',
     ],
   },
 
   roominate: {
     tags: ['product design', 'UX research', 'mobile', 'Swift'],
     tldr: [
-      'Sharing a home means constant small conversations about noise, guests, dishes and money, and those are often the hardest to start. roominate gives roommates low-stress ways to communicate: anonymous alerts, shared schedules and a simple expense tracker.',
-      'At nwHacks 2025 I worked on UX research and UX/UI design, and helped bring the app to life in Swift.',
+      'Living with roommates means a lot of awkward little conversations about noise, guests, dishes and money. roominate makes those easier with anonymous alerts, a shared schedule and a simple expense tracker.',
+      'At nwHacks 2025 I did UX research and UX/UI design, and helped build the app in Swift.',
     ],
     origin: [
-      'We started by looking into student housing pain points and roommate frustrations.',
-      'The pattern that kept coming up was that the chores themselves weren’t the stressful part. Bringing them up was. Communication and shared responsibilities caused more tension than the tasks did.',
+      'We started by looking at student housing problems and what roommates get frustrated about.',
+      'What kept coming up was that the chores weren’t the stressful part, bringing them up was. Talking about shared stuff caused more tension than the actual tasks.',
     ],
     questions: [
-      'How do you ask a roommate for something without starting an argument?',
-      'What needs a real conversation, and what could be a gentle nudge?',
-      'How can splitting costs feel fair and transparent?',
+      'How do you ask your roommate for something without starting a fight?',
+      'What needs a real conversation and what could just be a little nudge?',
+      'How do you make splitting costs feel fair?',
     ],
     decisions: [
       {
         question: 'Should alerts show who sent them?',
-        choice: 'Alerts can be sent anonymously.',
-        why: 'Taking the sender out of the message keeps it about the situation, not the person, which lowers the pressure on both sides.',
+        choice: 'You can send them anonymously.',
+        why: 'Without a name on it, the alert is about the situation and not the person, so it’s way less awkward for everyone.',
       },
       {
-        question: 'Free text, or ready-made alerts?',
+        question: 'Free text or ready-made alerts?',
         choice: 'A few one-tap alerts like “quiet down”, “no guests” and “clean dishes”.',
-        why: 'Our goal was clarity and low conflict. Preset alerts are quick to send and come with respectful wording built in. We kept the interactions minimal on purpose.',
+        why: 'They’re quick to send and already worded nicely. We kept it simple on purpose.',
       },
       {
-        question: 'One app, or just a messaging tool?',
-        choice: 'Alerts, a shared calendar and an expense tracker in one place.',
-        why: 'The friction came from many small things at once, so it made sense to keep schedules and costs visible to everyone in the same app.',
+        question: 'Just messaging, or more?',
+        choice: 'Alerts, a shared calendar and an expense tracker all in one app.',
+        why: 'The tension came from a bunch of small things at once, so it made sense to have schedules and costs in the same place where everyone can see them.',
       },
     ],
     reflections: [
       'It was my first time building with Swift and Xcode.',
-      'Small details, like how an alert is worded, can change how a whole interaction feels.',
+      'Even how one alert is worded can totally change how it feels to get it.',
     ],
   },
 
   skintellect: {
     tags: ['UX research', 'UI design', 'AI', 'mobile'],
     tldr: [
-      'Skincare advice online is everywhere, but it is often contradictory, sponsored or one-size-fits-all. skintellect is an AI skincare app prototype that gives personalized, honest advice and budget-friendly routines that grow with you.',
-      'At UXathon 2025 I worked on UX research and UX/UI design, from onboarding to the face scan and routine screens.',
+      'There’s so much skincare advice online and a lot of it is contradictory, sponsored or one-size-fits-all. skintellect is an AI skincare app prototype that gives you honest, personalized advice and affordable routines that change with you.',
+      'At UXathon 2025 I did UX research and UX/UI design, from onboarding to the face scan and routine screens.',
     ],
     origin: [
-      'We began by researching people’s skincare habits and how they decide which advice to trust.',
-      'The recurring theme was trust. Existing apps left a knowledge gap: people didn’t know which recommendations actually applied to their skin, or whether they were just being sold to.',
+      'We started by asking people about their skincare habits and how they decide what advice to trust.',
+      'It kept coming back to trust. People didn’t know which recommendations actually fit their skin, or if they were just being sold something.',
     ],
     questions: [
-      'How can AI advice feel honest instead of salesy?',
+      'How can AI advice feel honest and not salesy?',
       'How much do we need to know about someone’s skin before recommending anything?',
-      'How do we keep a routine simple enough to actually stick with?',
+      'How do we keep a routine simple enough that people actually stick to it?',
     ],
     decisions: [
       {
-        question: 'How should we learn about someone’s skin?',
-        choice: 'A short survey of concerns, followed by a facial scan.',
-        why: 'Personalization was the core need. Combining what people tell us with what the scan sees gives the advice a real basis.',
+        question: 'How do we learn about someone’s skin?',
+        choice: 'A short survey about their concerns, then a face scan.',
+        why: 'Personalization was the main thing people wanted. Using what they tell us and what the scan picks up gives the advice something real to go on.',
       },
       {
-        question: 'How many steps should a routine have?',
-        choice: 'Clear, minimal-step routines.',
-        why: 'Simplicity was the other key need. A routine people can follow every day is better than a perfect one they abandon.',
+        question: 'How many steps in a routine?',
+        choice: 'As few as possible.',
+        why: 'A routine you actually do every day is better than a perfect one you give up on.',
       },
       {
         question: 'What about price?',
-        choice: 'Budget-friendly recommendations built into every routine.',
-        why: 'Honest advice should fit people’s real lives, and that includes what they can afford.',
+        choice: 'Affordable picks in every routine.',
+        why: 'Good advice should fit your real life, and that includes your budget.',
       },
     ],
     reflections: [
-      'This was my first time doing structured user research.',
-      'Designing for trust is as much about tone and transparency as it is about features.',
+      'This was my first time doing proper user research.',
+      'Getting people to trust an app is just as much about tone and being upfront as it is about features.',
     ],
   },
 
   'herschel-wander': {
     tags: ['brand strategy', 'web redesign', 'UX research', 'product'],
     tldr: [
-      'Herschel was seen by many Gen Z shoppers as the backpack they had in high school. Herschel Wander repositions the brand as travel lifestyle, with a new product line and a refreshed website that blends style and adventure.',
-      'For the UBC Imprint Case Competition I worked on UX research and UX/UI design for the redesign.',
+      'A lot of Gen Z sees Herschel as the backpack they had in high school. Herschel Wander turns it into a travel lifestyle brand, with a new product line and a refreshed website.',
+      'For the UBC Imprint Case Competition I did UX research and UX/UI design for the redesign.',
     ],
     origin: [
-      'The brief was to make Herschel resonate with Gen Z.',
-      'Researching Gen Z values, travel habits and how they saw Herschel, one thing stood out: the brand was linked with school backpacks. Reliable, but not exciting, and not where Gen Z’s interest in travel and self-expression was heading.',
+      'The brief was to make Herschel appeal to Gen Z.',
+      'When we looked into Gen Z’s values, how they travel and how they see Herschel, one thing stood out: everyone thought of school backpacks. Reliable, but not exciting.',
     ],
     questions: [
       'What does Gen Z actually want from a travel brand?',
       'Can a backpack brand feel like a lifestyle?',
-      'How do we make browsing the site feel like exploring?',
+      'How do we make the website feel like exploring?',
     ],
     decisions: [
       {
-        question: 'Fix the website, or the positioning?',
-        choice: 'Reframe Herschel from “school backpacks” to “travel life essentials”.',
-        why: 'A nicer site alone wouldn’t change how people saw the brand. The reframe gave every other decision a direction.',
+        question: 'Fix the website or the positioning?',
+        choice: 'Go from “school backpacks” to “travel essentials”.',
+        why: 'A prettier website wasn’t going to change how people saw the brand. The new angle gave everything else a direction.',
       },
       {
-        question: 'Redesign existing products, or introduce new ones?',
-        choice: 'A new Wander line with personalization hooks, water holders and recycled materials.',
-        why: 'Gen Z values style and self-expression. Hooks for keychains and charms make each bag personal, and the materials reflect environmental awareness.',
+        question: 'Redo old products or make new ones?',
+        choice: 'A new Wander line with hooks for charms, water bottle holders and recycled materials.',
+        why: 'Gen Z cares about style and showing who they are. The hooks let you make the bag yours, and the materials show we care about the environment.',
       },
       {
-        question: 'What should the homepage prioritize?',
-        choice: 'Seamless, image-led browsing with a travel feel.',
-        why: 'We wanted the site to feel authentic and easy to explore, so the experience itself carries the travel story.',
+        question: 'What should the homepage focus on?',
+        choice: 'Big photos and easy browsing that feels like travel.',
+        why: 'We wanted the site itself to tell the travel story, not just say it.',
       },
     ],
     reflections: [
-      'User research shaped the strategy itself, not just the screens.',
-      'Working on a brand case taught me to connect design choices back to business goals.',
+      'The research ended up shaping the whole strategy, not just the screens.',
+      'Working on a brand case taught me to tie design decisions back to business goals.',
     ],
   },
 }

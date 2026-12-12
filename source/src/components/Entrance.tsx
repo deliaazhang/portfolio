@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useTransform } from 'motion/react'
 import { CameraFront } from './CameraFront'
 import { Matcha } from './Matcha'
 import { usePointer } from '../hooks/usePointer'
-import { site } from '../data/site'
 
 /** A synthesized point-and-shoot: two autofocus beeps, then the shutter clack (no audio file needed). */
 function playShutter() {
@@ -110,13 +109,6 @@ export function Entrance({ onEnter, onSkip }: { onEnter: () => void; onSkip: () 
       {/* soft vignette */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(255,255,255,.9),rgba(247,245,239,0)_60%)]" />
 
-      <header className="relative z-10 flex items-start justify-between px-5 pt-5 sm:px-10 sm:pt-8">
-        <p className="mono-label text-ink-soft">delia zhang · portfolio</p>
-        <p className="mono-label text-ink-faint">
-          <span className="font-cn tracking-[0.3em] normal-case">{site.chineseName}</span> · ’26
-        </p>
-      </header>
-
       <div className="relative flex flex-1 items-center justify-center px-4">
         <div className="relative flex w-full max-w-[860px] items-end justify-center">
           {/* desk surface */}
@@ -197,8 +189,7 @@ export function Entrance({ onEnter, onSkip }: { onEnter: () => void; onSkip: () 
         </div>
       </div>
 
-      <footer className="relative z-10 flex items-end justify-between gap-4 px-5 pb-5 sm:px-10 sm:pb-8">
-        <p className="mono-label max-w-[60%] text-ink-faint">( a few of my favourite things )</p>
+      <footer className="relative z-10 flex items-end justify-end gap-4 px-5 pb-5 sm:px-10 sm:pb-8">
         <button type="button" onClick={onSkip} className="mono-label link-draw text-ink-soft hover:text-ink">
           skip intro →
         </button>

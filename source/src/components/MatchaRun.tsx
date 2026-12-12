@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * "no wifi? no problem." A tiny endless runner: an iced matcha hops over ice cubes.
+ * A tiny endless runner: an iced matcha hops over ice cubes.
  * Click / tap the game to start. Space, ↑ or tap to jump. Esc to pause.
  */
 
@@ -341,10 +341,7 @@ export function MatchaRun() {
 
   return (
     <div className="mt-16">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-ink-faint">
-          no wifi? no problem. <span className="normal-case tracking-normal text-ink-soft">— help the matcha dodge the ice</span>
-        </p>
+      <div className="mb-3 flex justify-end">
         <p className="font-mono text-[0.72rem] tabular-nums tracking-[0.12em] text-ink-soft" aria-live="off">
           HI {pad(best)} &nbsp; {pad(score)}
         </p>

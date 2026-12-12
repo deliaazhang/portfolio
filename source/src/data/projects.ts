@@ -52,7 +52,7 @@ export const projects: Project[] = [
     event: 'HappyVV · Product & Community Intern',
     description: 'Four projects in one internship: an app redesign, a website for Western audiences, a Discord-inspired community feature, and a 打卡 check-in app.',
     overview:
-      'WeHappy is a bilingual social and lifestyle app for Chinese communities around the world. As a product and community intern I worked on four separate projects: redesigning the app, redesigning the website for Western audiences, analyzing Discord to shape WeHappy’s own community feature (now in the live app), and designing a 打卡 city check-in app.',
+      'WeHappy is a bilingual social app for Chinese communities all over the world. As a product and community intern I worked on four projects: redesigning the app, redoing the website for Western users, breaking down Discord to help shape our community feature (it’s live now!), and designing a 打卡 city check-in app.',
     thumb: 'screens/wh-3.webp',
     hero: 'screens/wh-4.webp',
     accent: '#e8344e',
@@ -87,33 +87,33 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'In the live app',
-      body: 'The community feature built from my Discord analysis shipped in WeHappy, so real communities now use it every day.',
+      body: 'The community feature that came out of my Discord analysis is in the WeHappy app now, and real communities use it every day.',
     },
     gallery: [],
     parts: [
       {
         title: 'App redesign',
         kind: 'UX/UI · mobile app',
-        body: 'Redesigned key screens of the WeHappy app, from sign-in and profiles to the discover feed, messages and posts, keeping it clean and consistent across Chinese and English content.',
+        body: 'Redesigned the main screens of the app, like sign-in, profiles, the discover feed, messages and posts, and made sure it looked clean in both Chinese and English.',
         images: ['screens/wh-3.webp', 'screens/wh-4.webp', 'screens/wh-5.webp'],
         phones: true,
       },
       {
         title: 'Website for Western audiences',
         kind: 'web redesign',
-        body: 'Redesigned WeHappy’s website so people outside the Chinese diaspora can understand the app in seconds: plain English, chat-bubble storytelling and clear download buttons.',
+        body: 'Redid the website so people who aren’t Chinese can get what the app is right away. Plain English, chat bubbles that tell the story, and obvious download buttons.',
         images: ['screens/ws-1.webp', 'screens/ws-2.webp'],
       },
       {
         title: 'Discord analysis → community feature',
         kind: 'research · product',
-        body: 'Mapped how Discord handles messages, images, links, files, members, events and search. The team used it to design WeHappy’s own community feature, which is now in the live app.',
+        body: 'Mapped out how Discord handles messages, images, links, files, members, events and search. The team used it to design our own community feature, which is in the app now.',
         images: ['projects/wehappy-discord-map.webp'],
       },
       {
         title: '打卡 city check-in app',
         kind: 'product concept',
-        body: 'Designed a check-in (打卡) experience for exploring cities: choose a city, find popular spots on a map, check in, and track your progress for each city.',
+        body: 'A 打卡 app for exploring cities. Pick a city, find popular spots on the map, check in, and see how many you’ve done.',
         images: ['screens/ck-1.webp', 'screens/ck-2.webp'],
       },
     ],
@@ -128,9 +128,9 @@ export const projects: Project[] = [
     category: 'Data Visualization Research',
     year: '2025',
     event: 'UBC Visual Cognition Lab · Co-Pilot',
-    description: 'How precisely can people see correlation in a scatterplot, and does the look of the dots change that?',
+    description: 'How well can people actually see correlation in a scatterplot, and does the look of the dots change that?',
     overview:
-      'At UBC’s Visual Cognition Lab I worked on the Correlation Project, which studies how people perceive correlation in scatterplots. I worked on a condition looking at point opacity: whether making the dots more or less transparent changes how precisely people can judge correlation.',
+      'At UBC’s Visual Cognition Lab I worked on the Correlation Project, which looks at how people see correlation in scatterplots. My part was the opacity condition: does making the dots more or less see-through change how well people can judge correlation?',
     accent: '#2a78d6',
     thumb: '',
     facts: [
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'What participants compare',
-      body: 'Each plot here has the same correlation. Only the opacity of the dots changes. The question is whether that design choice makes correlation harder to see. This is an illustration I made for this page, not data from the study.',
+      body: 'Every plot here has the same correlation, only the dot opacity changes. Does that make it harder to see? (I made this for the page, it’s not real study data.)',
       chart: 'stimuli',
     },
     gallery: [],
@@ -175,9 +175,9 @@ export const projects: Project[] = [
     category: 'UX/UI Design',
     year: '2025',
     event: 'youCode 2025 · Best Beginner Team',
-    description: 'A purpose-driven platform that helps Arc’teryx partners connect through shared strengths and needs.',
+    description: 'A platform that helps Arc’teryx partners find each other based on what they can offer and what they need.',
     overview:
-      'Arc’Trail is a purpose-driven platform that helps Arc’teryx partners connect through shared strengths and needs. Our prototype won Best Beginner Team at youCode 2025 for its thoughtful UX and nature-inspired visual brand.',
+      'Arc’Trail helps Arc’teryx partners find each other based on what they’re good at and what they need help with. We made it in 24 hours and won Best Beginner Team at youCode 2025!',
     thumb: img('arctrail', 'thumb'),
     hero: img('arctrail', 'hero'),
     accent: '#4f6d7a',
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     process: {
       image: img('arctrail', 'process'),
       steps: [
-        { title: 'research', points: ['Reviewed Arc’teryx’s brand values and pain points', 'Explored how existing social platforms fail to connect people past surface level'] },
+        { title: 'research', points: ['Reviewed Arc’teryx’s brand values and pain points', 'Looked at why social apps don’t really connect people past the surface'] },
         { title: 'define', points: ['Mapped user needs (e.g. belonging)', 'Created user personas: ambassadors, partners, grant recipients'] },
         { title: 'ideate', points: ['Sketched flows to explore layouts', 'Focused on Arc’teryx branding'] },
         { title: 'prototype', points: ['Built the prototype in Figma', 'Profile building and matching'] },
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'Collaborations',
-      body: 'Matches users with aligned partners based on shared values and goals, making it easier to find meaningful connections.',
+      body: 'Matches you with partners who share your values and goals, so it’s easier to find people you’d actually want to work with.',
       image: img('arctrail', 'feature'),
     },
     gallery: [
@@ -232,9 +232,9 @@ export const projects: Project[] = [
     category: 'Product Design',
     year: '2025',
     event: 'nwHacks 2025',
-    description: 'A roommate app that makes shared living easier and less awkward.',
+    description: 'A roommate app that makes living together less awkward.',
     overview:
-      'A roommate management app designed to make shared living easier and less awkward. From anonymous alerts to shared schedules and expense tracking, it helps roommates communicate better and stay organized.',
+      'A roommate app to make living together less awkward. You can send anonymous alerts, share a schedule and split expenses, so the little stuff doesn’t turn into a big deal.',
     thumb: img('roominate', 'thumb'),
     hero: img('roominate', 'hero'),
     accent: '#3f8f5e',
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'Alerts',
-      body: 'Lets users send anonymous, respectful alerts straight to their roommate’s phone, making it easier to bring up sensitive topics without conflict or awkwardness.',
+      body: 'Send a nice, anonymous alert straight to your roommate’s phone, so you can bring stuff up without it getting awkward.',
       image: img('roominate', 'feature'),
     },
     gallery: [
@@ -288,9 +288,9 @@ export const projects: Project[] = [
     category: 'UX Research + UI',
     year: '2025',
     event: 'UXathon 2025',
-    description: 'A personalized AI skincare app that makes routines simpler and smarter.',
+    description: 'An AI skincare app that gives you a simple routine made for your skin.',
     overview:
-      'A personalized skincare app prototype that makes routines simpler and smarter. Skintellect uses AI to offer tailored advice, product picks, and budget-friendly routines that grow with you.',
+      'An AI skincare app prototype for anyone who’s confused by all the skincare advice online. You do a quick survey and a face scan, and it gives you honest product picks and an affordable routine that changes with you.',
     thumb: img('skintellect', 'thumb'),
     hero: img('skintellect', 'hero'),
     accent: '#5f7f56',
@@ -322,7 +322,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'Personalization',
-      body: 'Delivers personalized skincare insights based on each user’s unique skin profile, making it easy to get tailored, effective advice.',
+      body: 'Gives you skincare advice based on your actual skin, not a one-size-fits-all list.',
       image: img('skintellect', 'feature'),
     },
     gallery: [
@@ -344,9 +344,9 @@ export const projects: Project[] = [
     category: 'Brand + Web Redesign',
     year: '2025',
     event: 'UBC Imprint Case Competition 2025',
-    description: 'A travel lifestyle website redesign that brings Herschel into Gen Z’s world.',
+    description: 'A website redesign that makes Herschel feel like a travel brand for Gen Z.',
     overview:
-      'A travel lifestyle website redesign that brings Herschel into Gen Z’s world. Herschel Wander adds modern products and a refreshed digital experience that blends style and adventure for everyday explorers.',
+      'Most Gen Z people think of Herschel as their high school backpack. Herschel Wander is our take on making it a travel brand instead, with a new product line and a redesigned website.',
     thumb: img('herschel', 'thumb'),
     hero: img('herschel', 'hero'),
     accent: '#25407a',
@@ -378,7 +378,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'Redesign',
-      body: 'A new product line designed with Gen Z in mind: sleek, durable, and versatile pieces that transition from city life to spontaneous travel.',
+      body: 'A new product line made for Gen Z. Bags that work for everyday city stuff and for last-minute trips.',
       image: img('herschel', 'feature'),
     },
     gallery: [
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     event: 'Personal project · built with Claude Code + Lovable',
     description: 'The portfolio you’re on: lo-fi wireframes turned into a design with Lovable, then hosted on GitHub with Claude Code.',
     overview:
-      'I wanted a portfolio that felt like me, not a template. I fed my hand-drawn lo-fi wireframes into Lovable to get the design, then used Claude Code to host the site on GitHub and push every update live.',
+      'I wanted a portfolio that felt like me and not a template. I fed my hand-drawn lo-fi wireframes into Lovable to get the design, then used Claude Code to host it on GitHub and push it to my website.',
     thumb: 'site/hero.webp',
     hero: 'site/sketch-full.webp',
     accent: '#5f7356',
@@ -436,7 +436,7 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'Wireframe → Lovable → live',
-      body: 'My lo-fi wireframes went into Lovable to shape the design. From there, Claude Code set the site up on GitHub, and every change I made gets pushed straight to my live website.',
+      body: 'My lo-fi wireframes went into Lovable to get the design. Then I used Claude Code to host it on GitHub, and now whenever I change something it gets pushed to my website.',
       image: 'site/gallery.webp',
     },
     gallery: [],
@@ -444,14 +444,14 @@ export const projects: Project[] = [
       {
         title: 'Entrance',
         kind: 'sketch → built',
-        body: 'A camera and a matcha on a desk, with “click to enter”. Clicking the camera now plays a shutter, a flash and an iris that opens into the site.',
+        body: 'A camera and a matcha with “click to enter”. Now when you click the camera there’s a shutter sound and a flash, and it opens into the site.',
         images: ['site/sketch-entrance.webp', 'site/entrance.webp'],
         labels: ['my sketch', 'built'],
       },
       {
         title: 'Hero + camera',
         kind: 'sketch → built',
-        body: 'Graph paper, “hi, i’m delia”, my Chinese name and a camera with a keychain, just like the sketch, plus a ticker of what I’m up to.',
+        body: 'Graph paper, “hi, i’m delia”, my Chinese name and a camera with a keychain, same as the sketch. I added a ticker of what I’m up to too.',
         images: ['site/sketch-hero.webp', 'site/hero.webp'],
         labels: ['my sketch', 'built'],
       },
@@ -465,14 +465,14 @@ export const projects: Project[] = [
       {
         title: 'Projects',
         kind: 'sketch → built',
-        body: 'Four boxes labelled “projects modern” turned into a clean grid where each card plays a short preview on hover.',
+        body: 'Four boxes that just said “projects modern” turned into a grid where each card plays a little preview when you hover.',
         images: ['site/sketch-projects.webp', 'site/projects.webp'],
         labels: ['my sketch', 'built'],
       },
       {
         title: 'About me',
         kind: 'sketch → rethought',
-        body: 'I started with a self-portrait surrounded by words. It felt too busy on screen, so it became a pegboard of the things I love instead.',
+        body: 'I started with a self-portrait with words all around it. It looked way too busy on screen, so I switched to a pegboard of things I love.',
         images: ['site/sketch-about.webp', 'site/pegboard.webp'],
         labels: ['my sketch', 'built'],
       },
