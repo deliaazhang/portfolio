@@ -151,7 +151,7 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="mx-auto max-w-[900px]">
+      <div className="mx-auto max-w-[1120px]">
         <button
           type="button"
           onClick={onBack}
@@ -169,8 +169,8 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
           animate={{ y: showBar ? 0 : -16, opacity: showBar ? 1 : 0, pointerEvents: showBar ? 'auto' : 'none' }}
           transition={{ duration: 0.25, ease }}
         >
-          <div className="mx-auto max-w-[900px] border-y border-line bg-paper/95 px-5 backdrop-blur-md sm:rounded-full sm:border sm:px-2">
-            <ul className="no-scrollbar flex gap-1 overflow-x-auto py-2">
+          <div className="mx-auto w-fit max-w-full border-y border-line bg-paper/95 px-5 backdrop-blur-md sm:rounded-full sm:border sm:px-2">
+            <ul className="no-scrollbar flex gap-0.5 overflow-x-auto py-2">
               {SECTIONS.filter((sec) => sec.id !== 'work' || p.parts).map((sec) => (
                 <li key={sec.id} className="shrink-0">
                   <button
@@ -178,7 +178,7 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
                     onClick={() => jump(sec.id)}
                     tabIndex={showBar ? undefined : -1}
                     aria-current={active === sec.id ? 'true' : undefined}
-                    className="whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-faint transition-colors hover:text-ink"
+                    className="whitespace-nowrap rounded-full px-2.5 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-faint transition-colors hover:text-ink"
                     style={active === sec.id ? { color: '#fff', background: p.accent } : undefined}
                   >
                     {sec.label}
