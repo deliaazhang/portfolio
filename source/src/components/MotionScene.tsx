@@ -255,14 +255,19 @@ function Browser({ x, y, w, h, url, children, z = 1 }: { x: number; y: number; w
   )
 }
 
+/** every phone is the same size, so screens from different projects sit in identical frames */
+const PW = 176
+const PH = 384
+const PY = (H - PH) / 2
+
 /** a phone with a thin bezel around a bare screen */
-function Device({ x, y, w, h, children, z = 2 }: { x: number; y: number; w: number; h: number; children: ReactNode; z?: number }) {
+function Device({ x, y = PY, children, z = 2 }: { x: number; y?: number; children: ReactNode; z?: number }) {
   return (
     <div
-      className="absolute overflow-hidden rounded-[26px] border-[4px] border-[#1d1d22] bg-white shadow-[0_30px_60px_-30px_rgba(20,20,40,.6)]"
-      style={{ left: x, top: y, width: w, height: h, zIndex: z }}
+      className="absolute rounded-[30px] bg-[#1d1d22] p-[5px] shadow-[0_30px_60px_-30px_rgba(20,20,40,.6)]"
+      style={{ left: x, top: y, width: PW, height: PH, zIndex: z }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-[22px]">{children}</div>
+      <div className="relative h-full w-full overflow-hidden rounded-[25px] bg-white">{children}</div>
     </div>
   )
 }
@@ -270,11 +275,11 @@ function Device({ x, y, w, h, children, z = 2 }: { x: number; y: number; w: numb
 /* ───────────────────────── Relay (real screens) ───────────────────────── */
 function RelayReal({ s }: { s: number }) {
   // 0 ask · 1 make link → steps · 2 send · 3 mom opens · 4 confirm · 5 changing · 6 done
-  const B = { x: 22, y: 64, w: 400, h: 276 }
-  const P = { x: 430, y: 30, w: 186, h: 382 }
+  const B = { x: 22, y: (H - 296) / 2, w: 400, h: 276 }
+  const P = { x: 442, y: PY, w: PW, h: PH }
   const compose = s === 0 ? 0 : s === 1 ? 1 : 2
   const phone = s <= 3 ? 0 : s - 3
-  const zoom = s >= 3 ? zoomTo(P.x + P.w / 2, P.y + P.h / 2, 1.06, 400) : WIDE
+  const zoom = s >= 3 ? zoomTo(P.x + PW / 2, H / 2, 1.08, 400) : WIDE
   const ptr: [number, number] =
     s === 0 ? [B.x + B.w * 0.12, B.y + BAR + B.h * 0.66] :
     s === 1 ? [B.x + B.w * 0.6, B.y + BAR + B.h * 0.5] :
@@ -286,9 +291,9 @@ function RelayReal({ s }: { s: number }) {
       <Browser {...B} url="relay.to/new">
         <Shots srcs={['relay/compose-0.webp', 'relay/compose-1.webp', 'relay/compose-2.webp']} i={compose} />
       </Browser>
-      <div className="absolute z-10 drop-shadow-[0_26px_30px_rgba(20,30,60,.35)]" style={{ left: P.x, top: P.y, width: P.w, height: P.h }}>
-        <Shots srcs={['relay/phone-0.webp', 'relay/phone-1.webp', 'relay/phone-2.webp', 'relay/phone-3.webp']} i={phone} pos="center" />
-      </div>
+      <Device x={P.x} z={10}>
+        <Shots srcs={['relay/screen-0.webp', 'relay/screen-1.webp', 'relay/screen-2.webp', 'relay/screen-3.webp']} i={phone} />
+      </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 0 || s === 2 || s === 3 || s === 4} show={s <= 4} />
     </Camera>
   )
@@ -297,11 +302,11 @@ function RelayReal({ s }: { s: number }) {
 /* ───────────────────────── WeHappy (real screens) ───────────────────────── */
 function WeHappyReal({ s }: { s: number }) {
   // 0 splash · 1 pick city · 2 map · 3 spot page · 4 phone feed (zoom) · 5 post
-  const B = { x: 26, y: 70, w: 384, h: 240 }
-  const P = { x: 424, y: 26, w: 178, h: 395 }
+  const B = { x: 30, y: (H - 260) / 2, w: 384, h: 240 }
+  const P = { x: 434, y: PY, w: PW, h: PH }
   const site = s <= 1 ? 0 : s === 2 ? 1 : 2
   const phone = ['screens/wh-1.webp', 'screens/wh-3.webp', 'screens/wh-3.webp', 'screens/wh-4.webp', 'screens/wh-4.webp', 'screens/wh-6.webp']
-  const zoom = s === 3 ? zoomTo(B.x + B.w * 0.45, B.y + 140, 1.18) : s >= 4 ? zoomTo(P.x + P.w / 2, P.y + P.h / 2, 1.08, 420) : WIDE
+  const zoom = s === 3 ? zoomTo(B.x + B.w * 0.45, B.y + 140, 1.18) : s >= 4 ? zoomTo(P.x + PW / 2, H / 2, 1.08, 420) : WIDE
   const ptr: [number, number] =
     s <= 1 ? [B.x + B.w * 0.18, B.y + BAR + B.h * 0.32] :
     s === 2 ? [B.x + B.w * 0.62, B.y + BAR + B.h * 0.6] :
@@ -311,7 +316,7 @@ function WeHappyReal({ s }: { s: number }) {
       <Browser {...B} url="wehappy.com/打卡">
         <Shots srcs={['screens/ck-1.webp', 'screens/ck-2.webp', 'screens/ck-3.webp']} i={site} scroll={site === 2 && s === 3 ? 6 : 0} />
       </Browser>
-      <Device {...P}>
+      <Device x={P.x}>
         <Shots srcs={phone} i={s} />
       </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2 || s === 4} />
@@ -322,7 +327,7 @@ function WeHappyReal({ s }: { s: number }) {
 /* ───────────────────────── Arc'Trail (real screens) ───────────────────────── */
 function ArcTrailReal({ s }: { s: number }) {
   // 0 home · 1 collaborations · 2 create account (zoom) · 3 collaborators · 4 how it works card
-  const B = { x: 70, y: 60, w: 500, h: 320 }
+  const B = { x: 70, y: (H - 340) / 2 + 6, w: 500, h: 320 }
   const shots = ['screens/arc-1.webp', 'screens/arc-2.webp', 'screens/arc-4.webp', 'screens/arc-3.webp', 'screens/arc-3.webp']
   const zoom = s === 2 ? zoomTo(B.x + B.w * 0.72, B.y + BAR + B.h * 0.45, 1.35) : s === 3 ? zoomTo(B.x + B.w * 0.5, B.y + BAR + B.h * 0.45, 1.12) : WIDE
   const ptr: [number, number] =
@@ -356,17 +361,17 @@ function ArcTrailReal({ s }: { s: number }) {
 /* ───────────────────────── roominate (real screens) ───────────────────────── */
 function RoominateReal({ s }: { s: number }) {
   // 0 dashboard · 1 alerts · 2 tap clean dishes · 3 lands on roommate · 4 zoom · 5 expenses
-  const A = { x: 112, y: 22, w: 180, h: 400 }
-  const Bp = { x: 348, y: 22, w: 180, h: 400 }
+  const A = { x: 120, y: PY, w: PW, h: PH }
+  const Bp = { x: 344, y: PY, w: PW, h: PH }
   const a = s === 0 ? 0 : 1
   const b = s >= 5 ? 1 : 0
-  const zoom = s === 4 ? zoomTo(Bp.x + Bp.w / 2, Bp.y + 120, 1.3) : WIDE
+  const zoom = s === 4 ? zoomTo(Bp.x + PW / 2, H / 2, 1.1) : WIDE
   const ptr: [number, number] =
     s === 0 ? [A.x + A.w * 0.55, A.y + A.h * 0.88] :
     s <= 2 ? [A.x + A.w * 0.26, A.y + A.h * 0.5] : [Bp.x + Bp.w * 0.3, Bp.y + 172]
   return (
     <Camera zoom={zoom}>
-      <Device {...A}>
+      <Device x={A.x}>
         <Shots srcs={['screens/room-4.webp', 'screens/room-3.webp']} i={a} />
         <AnimatePresence>
           {s >= 2 && s <= 3 && (
@@ -376,7 +381,7 @@ function RoominateReal({ s }: { s: number }) {
           )}
         </AnimatePresence>
       </Device>
-      <Device {...Bp}>
+      <Device x={Bp.x}>
         <Shots srcs={['screens/room-5.webp', 'screens/room-6.webp']} i={b} />
         <AnimatePresence>
           {s >= 3 && s <= 4 && (
@@ -407,10 +412,10 @@ function RoominateReal({ s }: { s: number }) {
 /* ───────────────────────── skintellect (real screens) ───────────────────────── */
 function SkintellectReal({ s }: { s: number }) {
   // 0 sign in · 1 concerns · 2 pick · 3 scan · 4 routine (zoom) · 5 home
-  const F = { x: 62, y: 74, w: 250, h: 290 }
-  const P = { x: 352, y: 22, w: 180, h: 400 }
+  const F = { x: 87, y: (H - 290) / 2, w: 250, h: 290 }
+  const P = { x: 377, y: PY, w: PW, h: PH }
   const shots = ['screens/skin-1.webp', 'screens/skin-2.webp', 'screens/skin-2.webp', 'screens/skin-4.webp', 'screens/skin-5.webp', 'screens/skin-6.webp']
-  const zoom = s === 4 ? zoomTo(P.x + P.w / 2, P.y + 150, 1.28, 360) : WIDE
+  const zoom = s === 4 ? zoomTo(P.x + PW / 2, H / 2, 1.1, 380) : WIDE
   const ptr: [number, number] =
     s <= 1 ? [P.x + P.w * 0.5, P.y + P.h * 0.24] : s === 2 ? [P.x + P.w * 0.5, P.y + P.h * 0.34] : [P.x + P.w * 0.5, P.y + P.h * 0.8]
   return (
@@ -424,7 +429,7 @@ function SkintellectReal({ s }: { s: number }) {
         />
         <motion.div className="absolute inset-0 bg-[#eef0e6]" animate={{ opacity: s === 3 ? 0 : 0.35 }} transition={{ duration: 0.5 }} />
       </div>
-      <Device {...P}>
+      <Device x={P.x}>
         <Shots srcs={shots} i={s} scroll={s === 4 ? 8 : 0} />
       </Device>
       <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2} show={s >= 1 && s <= 2} />
@@ -435,10 +440,10 @@ function SkintellectReal({ s }: { s: number }) {
 /* ───────────────────────── Herschel Wander (real screens) ───────────────────────── */
 function HerschelReal({ s }: { s: number }) {
   // 0 site · 1 sketch 1 · 2 sketch 2 · 3 sketch 3 · 4 features (zoom) · 5 keychain
-  const B = { x: 26, y: 58, w: 410, h: 262 }
-  const K = { x: 424, y: 40, w: 190, h: 240 }
+  const B = { x: 26, y: 88, w: 410, h: 262 }
+  const K = { x: 424, y: 70, w: 190, h: 240 }
   const sketch = s <= 1 ? 0 : s === 2 ? 1 : s === 3 ? 2 : s === 4 ? 2 : 3
-  const zoom = s === 4 ? zoomTo(250, 300, 1.2) : WIDE
+  const zoom = s === 4 ? zoomTo(260, 320, 1.15) : WIDE
   return (
     <Camera zoom={zoom}>
       <Browser {...B} url="herschel.com/wander">
@@ -452,7 +457,7 @@ function HerschelReal({ s }: { s: number }) {
         {s === 4 && (
           <motion.div
             className="absolute z-20 overflow-hidden rounded-[12px] shadow-[0_30px_60px_-28px_rgba(10,20,60,.6)]"
-            style={{ left: 110, top: 200, width: 300, height: 200 }}
+            style={{ left: 110, top: 220, width: 300, height: 200 }}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
@@ -470,7 +475,7 @@ function HerschelReal({ s }: { s: number }) {
 /* ───────────────────────── This Website (real screens) ───────────────────────── */
 function WebsiteReal({ s }: { s: number }) {
   // 0 entrance · 1 hero · 2 sketch ↔ build wipe (zoom) · 3 projects · 4 gallery
-  const B = { x: 60, y: 60, w: 520, h: 325 }
+  const B = { x: 60, y: (H - 345) / 2 + 6, w: 520, h: 325 }
   const live = s === 0 ? 0 : s <= 2 ? 1 : s === 3 ? 2 : 3
   const sketch = 'site/sketch-hero.webp'
   const wipe = s === 2
