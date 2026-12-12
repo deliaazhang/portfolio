@@ -123,9 +123,9 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    if (project) document.title = `${project.title} — Delia Zhang`
+    if (project) document.title = 'Delia Zhang | UX Designer'
     return () => {
-      document.title = 'Delia Zhang — 张蕊舒'
+      document.title = 'Delia Zhang | UX Designer'
     }
   }, [project])
 

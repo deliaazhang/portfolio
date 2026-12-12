@@ -138,9 +138,9 @@ export default function App() {
 function AboutPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = 'About — Delia Zhang'
+    document.title = 'Delia Zhang | UX Designer'
     return () => {
-      document.title = 'Delia Zhang — 张蕊舒'
+      document.title = 'Delia Zhang | UX Designer'
     }
   }, [])
   return (
