@@ -8,7 +8,7 @@ export const site = {
   email: 'liazhang17@gmail.com',
   linkedin: 'https://www.linkedin.com/in/delia-zhang',
   github: 'https://github.com/deliaazhang', // ← guessed from deliaazhang.github.io — double-check
-  resume: 'resume.pdf', // /public/resume.pdf
+  resume: 'Delia_Zhang_Resume.pdf', // /public/Delia_Zhang_Resume.pdf (rename when updating so old copies aren't cached)
   /** Photo shown on the hero camera's screen. Leave undefined to show your hand-drawn portrait. */
   heroPhoto: 'photos/film-matcha.webp' as string | undefined,
   portrait: 'images/portrait.png',
