@@ -83,7 +83,7 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
         </div>
 
         <div className="mt-5 flex items-start justify-between gap-6">
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em]" style={{ color: project.accent }}>
               {project.category} <span className="text-ink-faint">· {project.event}</span>
             </p>
@@ -96,10 +96,10 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
                 →
               </span>
             </h3>
-            <p className="mt-2 max-w-md text-[0.98rem] leading-relaxed text-ink-soft">{project.description}</p>
           </div>
           <span className="shrink-0 pt-0.5 font-mono text-[0.75rem] text-ink-faint">{project.year}</span>
         </div>
+        <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-soft">{project.description}</p>
       </a>
     </motion.article>
   )
