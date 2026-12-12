@@ -401,8 +401,25 @@ function RoominateReal({ s }: { s: number }) {
     s <= 2 ? [A.x + A.w * 0.26, A.y + A.h * 0.5] : [Bp.x + Bp.w * 0.3, Bp.y + 172]
   return (
     <Camera zoom={zoom}>
-      {/* still: one phone, centred; hover: the roommate’s phone slides out */}
-      <motion.div className="absolute inset-0 z-[3]" initial={false} animate={{ x: live ? 0 : 112 }} transition={{ duration: 0.7, ease }}>
+      {/* still: one phone + a few cards from the app; hover: the cards clear and the roommate’s phone slides out */}
+      {[
+        { src: 'screens/room-card-rent.webp', x: 70, y: 52, w: 210, r: -4, d: 0 },
+        { src: 'screens/room-card-monday.webp', x: 120, y: 214, w: 200, r: 3, d: 0.05 },
+        { src: 'screens/room-card-alerts.webp', x: 58, y: 318, w: 214, r: -2, d: 0.1 },
+      ].map((c) => (
+        <motion.img
+          key={c.src}
+          src={c.src}
+          alt=""
+          draggable={false}
+          className="absolute z-[1] rounded-[14px] shadow-[0_22px_40px_-22px_rgba(20,70,60,.55)]"
+          style={{ left: c.x, top: c.y, width: c.w }}
+          initial={false}
+          animate={{ opacity: live ? 0 : 1, x: live ? -24 : 0, rotate: c.r }}
+          transition={{ duration: 0.5, delay: live ? 0 : 0.2 + c.d, ease: soft }}
+        />
+      ))}
+      <motion.div className="absolute inset-0 z-[3]" initial={false} animate={{ x: live ? 0 : 224 }} transition={{ duration: 0.7, ease }}>
         <Device x={A.x} splash={SPLASH.roominate}>
           <Shots srcs={['screens/room-4.webp', 'screens/room-3.webp']} i={a} />
           <AnimatePresence>
@@ -414,7 +431,7 @@ function RoominateReal({ s }: { s: number }) {
           </AnimatePresence>
         </Device>
       </motion.div>
-      <motion.div className="absolute inset-0" initial={false} animate={{ x: live ? 0 : -112, opacity: live ? 1 : 0 }} transition={{ duration: 0.7, ease }}>
+      <motion.div className="absolute inset-0" initial={false} animate={{ opacity: live ? 1 : 0 }} transition={{ duration: 0.5, delay: live ? 0.25 : 0 }}>
         <Device x={Bp.x} splash={SPLASH.roominate}>
           <Shots srcs={['screens/room-5.webp', 'screens/room-6.webp']} i={b} />
           <AnimatePresence>
