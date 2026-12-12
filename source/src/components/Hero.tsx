@@ -80,7 +80,7 @@ export function Hero({ delay, cameraAway }: { delay: number; cameraAway: boolean
           <h1 className="display text-[clamp(3.3rem,9vw,9.4rem)] text-ink">
             <Line delay={d(0.08)}>I notice the</Line>
             <Line delay={d(0.2)} className="md:whitespace-nowrap">
-              <PixelText text="little things." className="serif-i text-[1.12em] leading-[0.85] tracking-[-0.03em]" />
+              <PixelText text="little things." className="serif-i text-[1.18em] leading-[0.85] tracking-[0em]" />
             </Line>
           </h1>
 

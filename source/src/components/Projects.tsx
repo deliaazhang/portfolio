@@ -87,7 +87,7 @@ function ProjectCard({ project, i, onOpen }: { project: Project; i: number; onOp
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em]" style={{ color: project.accent }}>
               {project.category} <span className="text-ink-faint">· {project.event}</span>
             </p>
-            <h3 className="serif-i mt-2 font-medium tracking-[-0.045em] text-[1.7rem] leading-tight text-ink sm:text-[2rem]">
+            <h3 className="serif-i mt-2 font-medium tracking-[-0.005em] text-[1.9rem] leading-tight text-ink sm:text-[2.3rem]">
               <span className="link-draw">{project.title}</span>
               <span
                 className="ml-2 inline-block text-ink-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1 group-hover:text-ink"
