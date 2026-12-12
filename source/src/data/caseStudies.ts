@@ -25,6 +25,48 @@ export type Story = {
 }
 
 export const stories: Record<string, Story> = {
+  relay: {
+    tags: ['product design', 'startup', 'customer research', 'pitch'],
+    tldr: [
+      'Relay turns “here’s how” into “here, click this.” You describe a fix, send your parent a link, and they read every step in their own language and approve it in one tap.',
+      'I co-founded it with two teammates at UBC BizTech KickStart 2026. I designed the landing page, the prototype UI and the pitch deck, based on interviews with students and parents. We got 2nd place!',
+    ],
+    origin: [
+      'It started with something we’ve all done: helping a parent change a setting online. A two-minute fix turns into screenshots, phone calls, “which button? the blue one?” and eventually “just show me when you come home.”',
+      'For a lot of first-gen students it’s even harder, because the help around their parents is mostly in English and their parents are scared of scam links.',
+    ],
+    questions: [
+      'Why don’t tech fixes stick when you explain them over the phone?',
+      'Would a parent actually open a link, after being told never to click links?',
+      'Who pays for this, the student or a business?',
+    ],
+    decisions: [
+      {
+        question: 'A texting tool, or something else?',
+        choice: 'A tech-support link instead of a texting tool.',
+        why: 'We started out building a texting tool. Then our interviews showed fixes don’t stick, help is mostly in English, and parents are scared of scams. A link that stays in the chat, in their language, fixed all three.',
+      },
+      {
+        question: 'How do we get parents to trust it?',
+        choice: 'It comes from their kid, and every step is shown first.',
+        why: 'Every parent we talked to said they’d open a Relay link if their kid sent it. So the link always comes from you, nothing changes until they approve, and there’s always an undo.',
+      },
+      {
+        question: 'Who pays?',
+        choice: 'The student pays for the family plan, and businesses pay per fix later.',
+        why: 'Students told us they’d pay about $4 a month. And once lots of families get stuck on the same screen, that’s proof we can bring to the bank or phone company whose app it is.',
+      },
+      {
+        question: 'How do we make the pitch stick?',
+        choice: 'Design the whole deck around a relay race.',
+        why: 'You start the fix and your parent finishes it, kind of like handing off a baton. The batons move across every slide, so the idea is there the whole time without us having to keep saying it.',
+      },
+    ],
+    reflections: [
+      'Talking to real parents changed the whole product. We wouldn’t have pivoted without those interviews.',
+      'Pitching made me way better at explaining a design decision in one sentence.',
+    ],
+  },
   'this-website': {
     tags: ['web design', 'vibe coding', 'Claude Code', 'Lovable'],
     tldr: [

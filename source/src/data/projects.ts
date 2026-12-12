@@ -4,7 +4,7 @@
  */
 export type Step = { title: string; points: string[] }
 
-export type PrototypeKey = 'arctrail' | 'roominate' | 'skintellect' | 'herschel' | 'wehappy' | 'vcl' | 'site'
+export type PrototypeKey = 'relay' | 'arctrail' | 'roominate' | 'skintellect' | 'herschel' | 'wehappy' | 'vcl' | 'site'
 
 export type Project = {
   slug: string
@@ -34,6 +34,8 @@ export type Project = {
   feature: { name: string; body: string; image?: string; chart?: 'stimuli' }
   /** separate pieces of work inside one project (shown as "the work") */
   parts?: { title: string; kind: string; body: string; images: string[]; phones?: boolean; labels?: string[] }[]
+  /** heading for the parts section, e.g. “the work · 4 projects” */
+  workLabel?: string
   gallery: { image: string; caption: string; tall?: boolean }[]
   links: { label: string; href: string }[]
 }
@@ -41,6 +43,93 @@ export type Project = {
 const img = (slug: string, part: string) => `projects/${slug}-${part}.webp`
 
 export const projects: Project[] = [
+  {
+    slug: 'relay',
+    tint: 'linear-gradient(160deg,#fbe6d4 0%,#f6d2b8 50%,#cfe8f6 100%)',
+    preview: { device: 'laptop', screens: ['relay/landing-full.webp', 'relay/compose-0.webp', 'relay/compose-1.webp', 'relay/compose-2.webp', 'relay/slide-01.webp'] },
+    prototype: { key: 'relay', title: 'send mom a fix', hint: 'pick what mom needs, make a link, send it, then approve it on her phone' },
+    title: 'Relay',
+    category: 'Product Design · Startup',
+    year: '2026',
+    event: 'KickStart 2026 · 2nd place',
+    description: 'A link that fixes your parents’ tech problems from anywhere. They read the steps in their own language and approve in one tap.',
+    overview:
+      'Relay started with something super familiar: helping your mom change a setting over the phone. You describe the fix, Relay turns it into a link, and your parent opens it, reads every step in their own language, and approves it in one tap. I co-founded it with two teammates at BizTech KickStart 2026 and we got 2nd place!',
+    thumb: 'relay/slide-01.webp',
+    hero: 'relay/phone-1.webp',
+    accent: '#e0681a',
+    facts: [
+      { label: 'built at', value: 'UBC BizTech KickStart 2026' },
+      { label: 'award', value: '2nd place' },
+      { label: 'worked as', value: 'Co-founder, product designer' },
+      { label: 'tools', value: 'Figma, Claude' },
+      { label: 'learned', value: 'Customer interviews, pitching, pricing a product' },
+      { label: 'when', value: 'Nov 2026 – present' },
+    ],
+    challenge: 'How might we help first-gen students fix their parents’ tech problems from far away, in a way their parents actually trust?',
+    goals: [
+      'Let parents see exactly what will change before anything happens',
+      'Show every step in the parent’s own language',
+      'Make it something a parent will open even though they’re scared of scam links',
+    ],
+    achieved: [
+      'A web app where you describe the fix and get one link back',
+      'A parent view in their language with every step shown first',
+      'A Chrome extension that actually changed a real Facebook privacy setting',
+      'A landing page and waitlist, plus a pitch deck that won 2nd place',
+    ],
+    process: {
+      image: '',
+      steps: [
+        { title: 'interview', points: ['Talked to a first-gen UBC student and two immigrant parents', 'Asked how tech help happens now and why it doesn’t stick'] },
+        { title: 'pivot', points: ['Started as a texting tool', 'Switched to a tech-support link after hearing how scared parents are of scams'] },
+        { title: 'design', points: ['Designed the sender flow and the parent view', 'Built the landing page and waitlist'] },
+        { title: 'pitch', points: ['Made the demo day deck around a relay race idea', 'Pitched the family plan and a business plan'] },
+      ],
+    },
+    feature: {
+      name: 'One link, one tap',
+      body: 'You type what Mom needs in plain words. Relay gives you a link to send on WhatsApp or WeChat. She opens it, sees every step in 中文 first, and taps once to approve. If she changes her mind she can undo it.',
+      image: 'relay/compose-1.webp',
+    },
+    workLabel: 'the work · 4 pieces',
+    parts: [
+      {
+        title: 'Pitch deck',
+        kind: 'demo day',
+        body: 'I designed our demo day deck around a relay race. The orange baton is you and the blue one is your parent, and it moves across the bottom of every slide as the pitch goes on.',
+        images: ['relay/slide-01.webp', 'relay/slide-03.webp', 'relay/slide-10.webp'],
+      },
+      {
+        title: 'Landing page',
+        kind: 'web · waitlist',
+        body: 'A simple page to explain Relay in a few seconds and get people on the waitlist. The trust section is for parents who’ve been told to never click links.',
+        images: ['relay/landing-top.webp'],
+      },
+      {
+        title: 'Sender flow',
+        kind: 'web app',
+        body: 'You type what Mom needs, check the steps Relay came up with, and send her the link in the chat she already uses.',
+        images: ['relay/compose-0.webp', 'relay/compose-2.webp'],
+      },
+      {
+        title: 'Parent view',
+        kind: 'mobile',
+        body: 'Everything is in her language, every step is shown before anything changes, and she approves with one tap. There’s always an undo button.',
+        images: ['relay/phone-0.webp', 'relay/phone-1.webp', 'relay/phone-3.webp'],
+        phones: true,
+      },
+    ],
+    gallery: [
+      { image: 'relay/slide-02.webp', caption: 'the questions parents ask' },
+      { image: 'relay/slide-08.webp', caption: 'why fixes don’t stick' },
+      { image: 'relay/slide-11.webp', caption: 'what we learned' },
+    ],
+    links: [
+      { label: 'Devpost', href: 'https://devpost.com/software/relay-0remq4' },
+      { label: 'GitHub repo', href: 'https://github.com/graceco22/relay' },
+    ],
+  },
   {
     slug: 'wehappy',
     tint: 'linear-gradient(160deg,#fde4e7 0%,#f8c3cb 55%,#f29aa8 100%)',
@@ -399,7 +488,7 @@ export const projects: Project[] = [
     title: 'This Website',
     category: 'Web Design · Vibe Coding',
     year: '2026',
-    event: 'Personal project · built with Claude Code + Lovable',
+    event: 'Personal project',
     description: 'The portfolio you’re on: lo-fi wireframes turned into a design with Lovable, then hosted on GitHub with Claude Code.',
     overview:
       'I wanted a portfolio that felt like me and not a template. I fed my hand-drawn lo-fi wireframes into Lovable to get the design, then used Claude Code to host it on GitHub and push it to my website.',

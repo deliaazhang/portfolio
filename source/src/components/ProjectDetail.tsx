@@ -11,11 +11,13 @@ import { HerschelExplorer } from './prototypes/HerschelExplorer'
 import { WeHappyCheckin } from './prototypes/WeHappyCheckin'
 import { CorrelationTask } from './prototypes/CorrelationTask'
 import { SketchCompare } from './prototypes/SketchCompare'
+import { RelayLink } from './prototypes/RelayLink'
 import { OpacityStimuli } from './OpacityStimuli'
 
 const ease = [0.2, 0.7, 0.2, 1] as const
 
 const PROTOTYPES: Record<PrototypeKey, () => ReactNode> = {
+  relay: () => <RelayLink />,
   arctrail: () => <ArcTrailMatch />,
   roominate: () => <RoominateAlerts />,
   skintellect: () => <SkintellectFlow />,
@@ -237,7 +239,7 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
 
           {/* the work: separate pieces inside one project */}
           {p.parts && (
-            <Section id="work" label={p.parts.some((x) => x.labels) ? `sketch → site · ${p.parts.length} parts` : `the work · ${p.parts.length} projects`} accent={p.accent}>
+            <Section id="work" label={p.workLabel ?? (p.parts.some((x) => x.labels) ? `sketch → site · ${p.parts.length} parts` : `the work · ${p.parts.length} projects`)} accent={p.accent}>
               <ol className="space-y-14">
                 {p.parts.map((part, i) => (
                   <Reveal key={part.title}>
@@ -366,8 +368,8 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
             </div>
             <Reveal>{PROTOTYPES[p.prototype.key]()}</Reveal>
             <p className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[0.68rem] text-ink-faint">
-              <span>{p.prototype.key === 'vcl' ? 'an interactive demo of the experiment’s JND task' : 'rebuilt in code from my Figma designs · demo data'}</span>
-              {p.links[0] && (
+              <span>{p.prototype.key === 'vcl' ? 'an interactive demo of the experiment’s JND task' : p.prototype.key === 'relay' ? 'rebuilt in code from our prototype · demo only' : 'rebuilt in code from my Figma designs · demo data'}</span>
+              {p.links[0]?.label.includes('Figma') && (
                 <a href={p.links[0].href} target="_blank" rel="noreferrer" className="link-draw text-ink-soft hover:text-ink">
                   open the original Figma prototype ↗
                 </a>
