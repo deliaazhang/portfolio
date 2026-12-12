@@ -189,7 +189,7 @@ export function Lanyards() {
           rel="noreferrer"
           className="mono-label group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-paper transition hover:bg-ink-soft"
         >
-          see my full résumé
+          see my full resume
           <span className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
             ↗
           </span>
