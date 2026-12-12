@@ -1,3 +1,4 @@
+import { PixelText } from './PixelText'
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion, useSpring, useTransform, useVelocity } from 'motion/react'
 import { CameraBack } from './CameraBack'
@@ -79,7 +80,7 @@ export function Hero({ delay, cameraAway }: { delay: number; cameraAway: boolean
           <h1 className="display text-[clamp(3.3rem,9vw,9.4rem)] text-ink">
             <Line delay={d(0.08)}>I notice the</Line>
             <Line delay={d(0.2)} className="md:whitespace-nowrap">
-              <span className="serif-i text-[1.12em] leading-[0.85] tracking-[-0.03em]">little things.</span>
+              <PixelText text="little things." className="serif-i text-[1.12em] leading-[0.85] tracking-[-0.03em]" />
             </Line>
           </h1>
 

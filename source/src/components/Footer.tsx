@@ -1,3 +1,4 @@
+import { PixelText } from './PixelText'
 import { motion } from 'motion/react'
 import { site } from '../data/site'
 import { MatchaRun } from './MatchaRun'
@@ -20,7 +21,7 @@ export function Footer() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          thanks for <span className="serif-i">stopping by!</span>
+          thanks for <PixelText text="stopping by!" className="serif-i" />
         </motion.h2>
 
         <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">

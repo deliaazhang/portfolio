@@ -197,7 +197,7 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} aria-hidden />
             {p.event}
           </div>
-          <h1 className="serif-i mt-3 text-[clamp(3rem,7vw,5.6rem)] leading-[0.95] text-ink">{p.title}</h1>
+          <h1 className="serif-i mt-3 font-bold text-[clamp(3rem,7vw,5.6rem)] leading-[0.95] text-ink">{p.title}</h1>
           <ul ref={titleRef} className="mb-8 mt-5 flex flex-wrap gap-2">
             <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-ink-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f2b84b]" aria-hidden /> {p.year}
@@ -460,7 +460,7 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
             className="group mt-24 block border-t border-line pt-10"
           >
             <p className="mono-label text-ink-faint">next project</p>
-            <p className="serif-i mt-3 text-[clamp(2.2rem,5vw,4rem)] leading-none text-ink transition-colors group-hover:text-ink-soft">
+            <p className="serif-i mt-3 font-bold text-[clamp(2.2rem,5vw,4rem)] leading-none text-ink transition-colors group-hover:text-ink-soft">
               {next.title} <span className="inline-block transition-transform group-hover:translate-x-2">→</span>
             </p>
           </a>
