@@ -25,6 +25,13 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&display=swap&text=%E5%BC%A0%E8%95%8A%E8%88%92%E5%B0%8F%E4%BA%8B%E6%8A%B9%E8%8C%B6%E4%BD%A0%E5%A5%BD%E8%B0%A2"
     />
+    <script>
+      window.goatcounter = { path: function (p) { return location.pathname + location.hash } }
+      window.addEventListener('hashchange', function () {
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + location.hash })
+      })
+    </script>
+    <script data-goatcounter="https://deliaazhang.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div id="root"></div>
