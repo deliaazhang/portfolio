@@ -329,26 +329,47 @@ function RelayReal({ s }: { s: number }) {
 }
 
 /* ───────────────────────── WeHappy (real screens) ───────────────────────── */
-function WeHappyReal({ s }: { s: number }) {
-  // 0 splash · 1 pick city · 2 map · 3 spot page · 4 phone feed (zoom) · 5 post
-  const B = { x: 30, y: (H - 260) / 2, w: 384, h: 240 }
-  const P = { x: 434, y: PY, w: PW, h: PH }
-  const site = s <= 1 ? 0 : s === 2 ? 1 : 2
-  const phone = ['screens/wh-1.webp', 'screens/wh-3.webp', 'screens/wh-3.webp', 'screens/wh-4.webp', 'screens/wh-4.webp', 'screens/wh-6.webp']
-  const zoom = s === 3 ? zoomTo(B.x + B.w * 0.45, B.y + 140, 1.18) : s >= 4 ? zoomTo(P.x + PW / 2, H / 2, 1.08, 420) : WIDE
-  const ptr: [number, number] =
-    s <= 1 ? [B.x + B.w * 0.18, B.y + BAR + B.h * 0.32] :
-    s === 2 ? [B.x + B.w * 0.62, B.y + BAR + B.h * 0.6] :
-    s === 3 ? [B.x + B.w * 0.3, B.y + BAR + B.h * 0.7] : [P.x + P.w * 0.5, P.y + P.h * 0.45]
+function WeClubReal({ s }: { s: number }) {
+  // 0 discover clubs · 1 tap your city · 2 browse by type · 3 zoom on a club card · 4 tap + → create preview
+  const live = useContext(Live)
+  const P = { x: 104, y: PY, w: PW, h: PH }
+  // centred until the first callout appears, then slides left to make room
+  const dx = !live || s === 0 ? (W - PW) / 2 - P.x : 0
+  const screen = ['weclub/discover-clubs.webp', 'weclub/city-dropdown.webp', 'weclub/discover-clubs.webp', 'weclub/discover-clubs.webp', 'weclub/create-preview.webp']
+  const at = (rx: number, ry: number): [number, number] => [P.x + 5 + (PW - 10) * rx, P.y + 5 + (PH - 10) * ry]
+  const ptr = [at(0.27, 0.13), at(0.27, 0.13), at(0.67, 0.13), at(0.3, 0.42), at(0.5, 0.94)][s]
+  const notes = [
+    { n: 1, t: 'Your city, first', d: 'Is it near me?', on: s >= 1 },
+    { n: 2, t: 'Browse by type', d: 'Is it for me?', on: s >= 2 },
+    { n: 3, t: 'Verified local clubs', d: 'Is it legit?', on: s >= 3 },
+    { n: 4, t: 'Shows a club is alive', d: 'Is it worth joining?', on: s >= 3 },
+    { n: 5, t: 'Preview before you create', d: 'What am I making?', on: s >= 4 },
+  ]
   return (
-    <Camera zoom={zoom}>
-      <Browser {...B} url="wehappy.com/打卡">
-        <Shots srcs={['screens/ck-1.webp', 'screens/ck-2.webp', 'screens/ck-3.webp']} i={site} scroll={site === 2 && s === 3 ? 6 : 0} />
-      </Browser>
-      <Device x={P.x} splash={SPLASH.wehappy}>
-        <Shots srcs={phone} i={s} />
-      </Device>
-      <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2 || s === 4} />
+    <Camera zoom={WIDE}>
+      <motion.div className="absolute inset-0" initial={false} animate={{ x: dx }} transition={{ duration: 0.8, ease: soft }}>
+        <Device x={P.x} splash={SPLASH.wehappy}>
+          <Shots srcs={screen} i={s} />
+        </Device>
+      </motion.div>
+      <div className="absolute" style={{ left: 330, top: (H - 5 * 58) / 2, width: 250 }}>
+        {notes.map((n) => (
+          <motion.div
+            key={n.n}
+            className="mb-[14px] flex items-start gap-[10px] rounded-[14px] bg-white px-[12px] py-[9px] shadow-[0_0_0_1px_rgba(30,30,40,.05),0_10px_24px_-14px_rgba(30,30,50,.45)]"
+            initial={false}
+            animate={{ opacity: live && n.on ? 1 : 0, x: live && n.on ? 0 : 16 }}
+            transition={{ duration: 0.5, ease: soft }}
+          >
+            <span className="mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[#e8344e] text-[10px] font-semibold text-white">{n.n}</span>
+            <span className="leading-tight">
+              <span className="block text-[12.5px] font-semibold text-[#2b2a27]">{n.t}</span>
+              <span className="block text-[11px] text-[#5f5c55]">{n.d}</span>
+            </span>
+          </motion.div>
+        ))}
+      </div>
+      <Pointer x={ptr[0]} y={ptr[1]} tap={s === 1 || s === 2 || s === 4} show={live && s > 0} />
     </Camera>
   )
 }
@@ -560,7 +581,7 @@ function WebsiteReal({ s }: { s: number }) {
 /* ───────────────────────── registry ───────────────────────── */
 const SCENES: Record<string, { C: (p: { s: number }) => ReactNode; durs: number[]; rest: number }> = {
   relay: { C: RelayReal, durs: [1300, 1600, 1500, 1300, 1600, 1200, 1800], rest: 1 },
-  wehappy: { C: WeHappyReal, durs: [1000, 1300, 1500, 1800, 1600, 1500], rest: 2 },
+  wehappy: { C: WeClubReal, durs: [1100, 1500, 1500, 2000, 1900], rest: 0 },
   correlation: { C: Correlation, durs: [1100, 800, 1500, 1100, 800, 1500, 1100, 800, 1500], rest: 0 },
   arctrail: { C: ArcTrailReal, durs: [1400, 1500, 1800, 1700, 2000], rest: 0 },
   roominate: { C: RoominateReal, durs: [1300, 1100, 1200, 1300, 1800, 1500], rest: 1 },
