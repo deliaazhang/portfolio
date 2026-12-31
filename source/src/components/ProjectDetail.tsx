@@ -441,8 +441,8 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
               </Reveal>
             )}
             <Reveal>
-              <div className={`grid items-center gap-8 ${p.feature.chart || !p.feature.image ? '' : 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]'}`}>
-                {p.feature.chart === 'stimuli' ? (
+              <div className={`grid items-center gap-8 ${p.feature.chart || !p.feature.image || p.feature.wide ? '' : 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]'}`}>
+                {p.feature.wide ? null : p.feature.chart === 'stimuli' ? (
                   <OpacityStimuli />
                 ) : (
                   p.feature.image && <img src={p.feature.image} alt={`${p.feature.name} feature screens`} className="w-full rounded-[18px] bg-paper-2" loading="lazy" />
@@ -477,6 +477,9 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
                     ))}
                   </div>
                 </div>
+                {p.feature.wide && p.feature.image && (
+                  <img src={p.feature.image} alt={`${p.feature.name} feature screens`} className="w-full rounded-[18px] bg-paper-2 shadow-[0_20px_40px_-28px_rgba(43,42,39,.4)]" loading="lazy" />
+                )}
               </div>
             </Reveal>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">

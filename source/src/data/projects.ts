@@ -31,7 +31,7 @@ export type Project = {
   goals: string[]
   achieved: string[]
   process: { image: string; steps: Step[] }
-  feature: { name: string; body: string; image?: string; chart?: 'stimuli' }
+  feature: { name: string; body: string; image?: string; chart?: 'stimuli'; /** show the image full width under the text */ wide?: boolean }
   /** separate pieces of work inside one project (shown as "the work") */
   parts?: { title: string; kind: string; body: string; images: string[]; phones?: boolean; labels?: string[] }[]
   /** heading for the parts section, e.g. “the work · 4 projects” */
@@ -177,10 +177,24 @@ export const projects: Project[] = [
     },
     feature: {
       name: 'WeClub, in the live app',
+      image: 'weclub/slide-discover.webp',
+      wide: true,
       body: 'Discover clubs starts from your city, lets you browse by type, marks verified local clubs and shows how many members are active. It launched inside WeHappy to 50K+ existing users.',
     },
-    gallery: [],
+    gallery: [
+      { image: 'weclub/opt-discord.webp', caption: 'Discord as-is · for reference' },
+      { image: 'weclub/opt-copy.webp', caption: 'let go: a straight Discord copy' },
+      { image: 'weclub/opt-chosen.webp', caption: 'chosen: local first, WeHappy style' },
+    ],
+    workLabel: 'the work · WeClub + 3 more',
     parts: [
+      {
+        title: 'WeClub',
+        kind: 'shipped · 50K+ users',
+        body: 'Three key decisions. Clubs start filtered to your city, so you don’t open every club to check. Active members show a club is alive. And you see the default channels before you create, so new users know what they’re making.',
+        images: ['weclub/city-dropdown.webp', 'weclub/discover-clubs.webp', 'weclub/create-preview.webp'],
+        phones: true,
+      },
       {
         title: 'App redesign',
         kind: 'UX/UI · mobile app',
@@ -195,10 +209,16 @@ export const projects: Project[] = [
         images: ['screens/ws-1.webp', 'screens/ws-2.webp'],
       },
       {
-        title: 'WeClub: Discord teardown → shipped feature',
-        kind: 'research · product',
-        body: 'Hardly anyone on my team had used Discord, so I broke it down screen by screen. Testing then showed our users wanted clubs near them, so WeClub became local first. It’s in the app now.',
-        images: ['projects/wehappy-discord-map.webp'],
+        title: 'Teaching Discord',
+        kind: 'research · teardown',
+        body: 'Hardly anyone on my team had used Discord, so I broke it down screen by screen: servers, channels, the explore page and member counts, and what each one taught us.',
+        images: ['weclub/teardown.webp'],
+      },
+      {
+        title: 'The icon set',
+        kind: 'UI · system',
+        body: 'One system, with locked and warning states for every channel type, plus dark mode.',
+        images: ['weclub/box-icons.webp'],
       },
       {
         title: '打卡 city check-in app',
