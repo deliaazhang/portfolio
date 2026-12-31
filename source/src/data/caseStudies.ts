@@ -10,7 +10,17 @@ export type Decision = {
   choice: string
   /** why */
   why: string
+  /** what you let go, and why (optional) */
+  instead?: string
+  /** what it cost you (optional) */
+  tradeoff?: string
 }
+
+/** what research showed → what you did about it */
+export type Insight = { found: string; so: string; quote?: string }
+
+/** a reflection with a short title */
+export type Reflection = string | { title: string; body: string }
 
 export type Story = {
   tags: string[]
@@ -20,41 +30,67 @@ export type Story = {
   origin: string[]
   /** questions that guided the work */
   questions: string[]
+  /** what research showed, and what it changed (optional) */
+  insights?: Insight[]
   decisions: Decision[]
-  reflections: string[]
+  /** numbers that came out of it (optional) */
+  impact?: { value: string; label: string }[]
+  /** what you’d track next (optional) */
+  measureNext?: string
+  reflections: Reflection[]
 }
 
 export const stories: Record<string, Story> = {
   relay: {
-    tags: ['product design', 'startup', 'customer research', 'pitch'],
+    tags: ['product design', 'startup', 'user research', 'interaction design'],
     tldr: [
-      'Relay turns “here’s how” into “here, click this.” You describe a fix, send your parent a link, and they read every step in their own language and approve it in one tap.',
-      'I co-founded it with two teammates at UBC BizTech KickStart 2026. I designed the landing page, the prototype UI and the pitch deck, based on interviews with students and parents. We got 2nd place!',
+      'Relay helps parents fix everyday tech problems on their own, when their kids aren’t there to help. You pick the fix, send a link in the chat, and your parent sees exactly what will change before they tap approve.',
+      'I was the design lead on a team of 3 at UBC BizTech KickStart 2026. In 5 days we went from interviews to a working Chrome extension and got 2nd place. Now we’re interviewing with an accelerator!!',
     ],
     origin: [
-      'It started with something we’ve all done: helping a parent change a setting online. A two-minute fix turns into screenshots, phone calls, “which button? the blue one?” and eventually “just show me when you come home.”',
-      'For a lot of first-gen students it’s even harder, because the help around their parents is mostly in English and their parents are scared of scam links.',
+      'Halfway through the competition, my mom called. The café’s POS had stopped working. I was busy, I couldn’t see her screen, and I felt bad that I couldn’t really help.',
+      'Before that call we had two other ideas. One about fan culture was fun, but nobody really needed it. One about replying to texts was a real problem, but we couldn’t find a business in it. After the call we had Relay: a link she taps to fix it herself.',
+      'But was it just me? We asked 4 students and 4 parents about the last time tech help went wrong over the phone.',
     ],
     questions: [
-      'Why don’t tech fixes stick when you explain them over the phone?',
-      'Would a parent actually open a link, after being told never to click links?',
-      'Who pays for this, the student or a business?',
+      'How often do you help your parents with tech, and what’s hardest to explain over the phone?',
+      'What makes fixing it yourself scary?',
+      'Would you trust a link from your kid?',
+    ],
+    insights: [
+      {
+        found: 'Parents are capable. They freeze when no one’s there to guide them. Sunny rated herself 5/5 on smartphones and still got stuck changing her settings.',
+        so: 'Skip the call: send a link instead.',
+      },
+      {
+        found: 'The same question comes back a few weeks later, because fixes don’t stick.',
+        quote: '“They ask the same question again and again.” — Megan, student',
+        so: 'Make the fix reusable.',
+      },
+      {
+        found: 'Over the phone you can’t see their screen, so a 2-minute fix takes 40. And they’re scared of breaking something.',
+        so: 'Show every change first, and let them undo.',
+      },
     ],
     decisions: [
       {
-        question: 'A texting tool, or something else?',
-        choice: 'A tech-support link instead of a texting tool.',
-        why: 'We started out building a texting tool. Then our interviews showed fixes don’t stick, help is mostly in English, and parents are scared of scams. A link that stays in the chat, in their language, fixed all three.',
+        question: 'Where does it run?',
+        choice: 'A browser extension.',
+        why: 'It was quick to build and less invasive, so we could have something that actually worked by demo day.',
+        instead: 'A native app. Too much to build in 5 days, and it needs more phone permissions.',
+        tradeoff: 'Laptop only for now.',
       },
       {
-        question: 'How do we get parents to trust it?',
-        choice: 'It comes from their kid, and every step is shown first.',
-        why: 'Every parent we talked to said they’d open a Relay link if their kid sent it. So the link always comes from you, nothing changes until they approve, and there’s always an undo.',
+        question: 'How much control does Relay get?',
+        choice: 'Preview + one tap.',
+        why: 'I picked this over fixing it instantly. Parents see every step first, and nothing changes until they tap.',
+        instead: 'Fixing it instantly, which means asking to control their phone, see their screen and change their settings.',
+        tradeoff: 'One extra tap, in exchange for trust.',
       },
       {
-        question: 'Who pays?',
-        choice: 'The student pays for the family plan, and businesses pay per fix later.',
-        why: 'Students told us they’d pay about $4 a month. And once lots of families get stuck on the same screen, that’s proof we can bring to the bank or phone company whose app it is.',
+        question: 'How do parents know it’s safe?',
+        choice: '“Help from Delia” up top, before → after, and an undo on everything.',
+        why: 'Parents trust links from their own kid, so the sender is the first thing they see. Since you can’t see their screen, they see exactly what will change. If they’re unsure there’s “Ask Delia first” instead of guessing, and undo makes trying it feel less risky.',
       },
       {
         question: 'How do we make the pitch stick?',
@@ -62,9 +98,17 @@ export const stories: Record<string, Story> = {
         why: 'You start the fix and your parent finishes it, kind of like handing off a baton. The batons move across every slide, so the idea is there the whole time without us having to keep saying it.',
       },
     ],
+    impact: [
+      { value: '2nd', label: 'place at KickStart' },
+      { value: '4/5', label: 'usefulness rating, from 4 students' },
+      { value: '4/4', label: 'parents said they’d open it (self-reported)' },
+      { value: '$4', label: 'a month, what students said they’d pay' },
+    ],
+    measureNext: 'How often parents fix it on their own, and how often they still call.',
     reflections: [
-      'Talking to real parents changed the whole product. We wouldn’t have pivoted without those interviews.',
-      'Pitching made me way better at explaining a design decision in one sentence.',
+      { title: 'Test with a real parent, on their own phone.', body: 'Five days meant we designed from interviews, not usability tests.' },
+      { title: 'Start from a real moment.', body: 'Our best idea came from my mom’s call. Next time I’d look for moments like that on day one.' },
+      { title: 'One link, two markets.', body: 'Families now. Next, banks and phone companies sending the same link.' },
     ],
   },
   'this-website': {
@@ -110,45 +154,70 @@ export const stories: Record<string, Story> = {
     ],
   },
   wehappy: {
-    tags: ['product design', 'internship', 'community', 'web design'],
+    tags: ['product design', 'internship', 'localization', 'shipped'],
     tldr: [
-      'WeHappy is a bilingual social app for Chinese communities around the world. At my internship at HappyVV I worked on four things: an app redesign, a website redesign for Western users, a Discord analysis for WeHappy’s community feature, and a 打卡 city check-in app.',
-      'I broke down how Discord organizes communities so the team could design our own version, and that feature is in the live app now!',
+      'WeHappy is a social app for Chinese communities around the world, and it was growing from China into North America. My main project was WeClub, a place inside WeHappy for Chinese users to find and join local clubs. It shipped to 50K+ existing users!',
+      'I taught the team Discord, designed the discover and create screens, made the icon set and translated the UI. My manager set the layout direction, I worked on other screens with 2–3 designers, and wrote interaction specs with engineers. I also redesigned app screens, redid the website for Western users and designed a 打卡 check-in app.',
     ],
     origin: [
-      'WeHappy already had messages, group chats and a feed, but one group chat can only do so much. Interest-based communities needed more: separate channels, roles and events.',
-      'Discord is really good at this, so before designing anything we wanted to understand exactly how it works, down to the long-press menus, roles and search.',
+      'WeHappy wanted a place for Chinese users in North America to find local clubs. Discord already does community well, so we modelled it on Discord.',
+      'Hardly anyone on my team had used Discord, so I broke it down screen by screen: servers, channels, the explore page and member counts, and what each one taught us.',
+      'Then testing showed something we didn’t expect. Many Chinese users never even opened the hub.',
     ],
-    questions: [
-      'How does Discord keep huge communities organized?',
-      'Which of those patterns actually make sense for our users?',
-      'How do you explain WeHappy to someone who’s never heard of it?',
+    questions: ['Is it near me?', 'Is it for me?', 'Is it legit, and is it worth joining?'],
+    insights: [
+      {
+        found: 'Users didn’t feel comfortable in a server they hadn’t joined yet.',
+        quote: '“不太习惯，不知道点进去要干嘛” (“Not used to it. I didn’t know what to do in there.”)',
+        so: 'Preview a club before joining.',
+      },
+      {
+        found: 'Popular community apps sort by interest. Our users wanted clubs near them.',
+        so: 'Start from your city.',
+      },
+      {
+        found: 'The Chinese apps I studied showed much more up front than the Western apps I knew.',
+        so: 'Show key info on every card.',
+      },
     ],
     decisions: [
       {
-        question: 'Start designing, or study Discord first?',
-        choice: 'Map out every Discord flow first, all in one Figma board.',
-        why: 'Messages, images, links, PDFs, profiles, events and search all work differently. Having one map meant the designers and engineers were looking at the same thing before anyone built anything.',
+        question: 'Copy Discord, or make it ours?',
+        choice: 'Local first, in WeHappy’s own look.',
+        why: 'It starts from your city, so you can actually meet people. We kept servers and channels and dropped a look that didn’t feel like WeHappy. I pushed for this even as an intern.',
+        instead: 'A straight Discord copy, my manager’s first direction. It felt familiar, but you still found groups by interest.',
+        tradeoff: 'Smaller cities show fewer clubs. Next step: suggest nearby cities.',
       },
       {
-        question: 'Copy Discord or adapt it?',
-        choice: 'Adapt the parts that fit.',
-        why: 'Our users and content are pretty different, so we borrowed the structure instead of cloning the whole thing.',
+        question: 'How do you know a club is worth joining?',
+        choice: 'Active members, and a check mark on verified local clubs.',
+        why: 'Active members show a club is alive, so you don’t open every club to check. The check mark on official community groups tells you who you’re joining.',
+      },
+      {
+        question: 'How do new users start a club?',
+        choice: 'Preview the default channels before you create.',
+        why: 'Server apps were new to a lot of our users, so seeing the channels first means they know what they’re making.',
+      },
+      {
+        question: 'How do you translate a UI?',
+        choice: 'Chinese that keeps its meaning and still fits the layout.',
+        why: 'Like 频道管理 for Manage Channels and 创建子区 for Create Thread. I also made one icon set with locked and warning states for every channel.',
       },
       {
         question: 'What should the Western website lead with?',
         choice: 'What the app does, in plain English, styled like chat bubbles.',
         why: 'New people need to get it in a few seconds. Making it look like the app’s messages shows them what it feels like instead of just telling them.',
       },
-      {
-        question: 'How do we get people exploring their city?',
-        choice: 'A 打卡 site that tracks check-ins for each city.',
-        why: 'Seeing “3/10 checked in” makes it feel like a little goal and gives you a reason to come back.',
-      },
     ],
+    impact: [
+      { value: '50K+', label: 'existing WeHappy users WeClub launched to' },
+      { value: '4.7', label: 'WeHappy’s App Store rating' },
+    ],
+    measureNext: 'Club views from discover, join rate, clubs created, and members coming back.',
     reflections: [
-      'Seeing something I analyzed turn into a real feature that real people use was my favourite part of the internship.',
-      'Designing in two languages for two audiences made me realize a lot of things I thought were “obvious” really aren’t.',
+      { title: 'Design isn’t one style.', body: 'The Chinese apps I studied showed more up front. I learned to ask what people need to decide, not what I can remove.' },
+      { title: 'Share your opinion, even as an intern.', body: 'I pushed for city search and WeHappy’s own look, instead of a straight Discord copy.' },
+      { title: 'Decide how you’ll measure success, before launch.', body: 'I left before we tracked clubs joined. Next time I’d set that number up front.' },
     ],
   },
 

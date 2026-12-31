@@ -11,6 +11,13 @@ const letter = [
   'thanks for stopping by! feel free to explore my little corner of the internet ♡',
 ]
 
+/** ✎ How I design, from my case studies. One real moment behind each. */
+const principles = [
+  { title: 'Notice the little things', body: 'In Relay, my mom wasn’t lacking skill. She was scared of doing it wrong.' },
+  { title: 'Question my assumptions', body: 'In WeClub, testing showed people weren’t clicking in, so we rethought how they find clubs.' },
+  { title: 'Design for confidence', body: 'Relay’s steps help parents fix it themselves next time.' },
+]
+
 /** A short, signed note on lined paper, with a taped polaroid. */
 export function About() {
   const reduce = useReducedMotion()
@@ -62,6 +69,30 @@ export function About() {
           </div>
           <figcaption className="absolute inset-x-0 bottom-3 text-center font-mono text-[0.78rem] text-ink-soft">that’s me!</figcaption>
         </motion.figure>
+      </div>
+
+      {/* how i design */}
+      <div className="mx-auto mt-20 max-w-[1080px] md:mt-24">
+        <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-ink-faint">how i design</p>
+        <ol className="mt-5 grid gap-4 md:grid-cols-3">
+          {principles.map((pr, i) => (
+            <motion.li
+              key={pr.title}
+              className="rounded-[16px] border border-line bg-paper p-6"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease, delay: i * 0.08 }}
+            >
+              <span className="font-mono text-[0.72rem] text-ink-faint">0{i + 1}</span>
+              <h3 className="serif-i mt-2 text-[1.9rem] leading-[1.05] text-ink">{pr.title}</h3>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">{pr.body}</p>
+            </motion.li>
+          ))}
+        </ol>
+        <p className="serif-i mt-8 text-[clamp(1.5rem,2.6vw,2rem)] leading-snug text-ink">
+          Helping people feel at home, one little thing at a time.
+        </p>
       </div>
     </section>
   )

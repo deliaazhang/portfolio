@@ -316,6 +316,29 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
                 </Reveal>
               ))}
             </ol>
+            {s.insights && (
+              <div className="mt-10">
+                <p className="serif-i text-[1.35rem] text-ink">what we found</p>
+                <ol className="mt-3 divide-y divide-line border-y border-line">
+                  {s.insights.map((ins, i) => (
+                    <Reveal key={ins.found} delay={i * 0.05}>
+                      <li className="grid gap-2 py-5 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-10">
+                        <div>
+                          <p className="text-[1.02rem] leading-snug text-ink">{ins.found}</p>
+                          {ins.quote && <p className="serif-i mt-2 text-[1.15rem] leading-snug text-ink-soft">{ins.quote}</p>}
+                        </div>
+                        <p className="flex items-start gap-2 text-[1rem] font-medium leading-snug text-ink">
+                          <span className="mt-[1px]" style={{ color: p.accent }} aria-hidden>
+                            →
+                          </span>
+                          {ins.so}
+                        </p>
+                      </li>
+                    </Reveal>
+                  ))}
+                </ol>
+              </div>
+            )}
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <div>
                 <p className="serif-i text-[1.35rem] text-ink">what we set out to do</p>
@@ -354,6 +377,20 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
                         {d.choice}
                       </p>
                       <p className="mt-2 text-[0.96rem] leading-relaxed text-ink-soft">{d.why}</p>
+                      {d.instead && (
+                        <p className="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">
+                          <span className="mr-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-ink-faint">let go</span>
+                          {d.instead}
+                        </p>
+                      )}
+                      {d.tradeoff && (
+                        <p className="mt-2 text-[0.92rem] leading-relaxed text-ink">
+                          <span className="mr-2 font-mono text-[0.64rem] uppercase tracking-[0.16em]" style={{ color: p.accent }}>
+                            trade-off
+                          </span>
+                          {d.tradeoff}
+                        </p>
+                      )}
                     </div>
                   </li>
                 </Reveal>
@@ -380,6 +417,29 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
 
           {/* final product */}
           <Section id="final" label="final product" accent={p.accent}>
+            {s.impact && (
+              <Reveal>
+                <dl className="mb-12 grid grid-cols-2 gap-x-6 gap-y-8 border-y border-line py-8 md:grid-cols-4">
+                  {s.impact.map((m) => (
+                    <div key={m.label}>
+                      <dt className="sr-only">{m.label}</dt>
+                      <dd className="m-0">
+                        <span className="serif-i block text-[clamp(2.6rem,5vw,3.6rem)] leading-none" style={{ color: p.accent }}>
+                          {m.value}
+                        </span>
+                        <span className="mt-2 block text-[0.92rem] leading-snug text-ink-soft">{m.label}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {s.measureNext && (
+                  <p className="-mt-6 mb-12 text-[0.96rem] leading-relaxed text-ink-soft">
+                    <span className="mr-2 font-mono text-[0.64rem] uppercase tracking-[0.16em] text-ink-faint">what i’d measure next</span>
+                    {s.measureNext}
+                  </p>
+                )}
+              </Reveal>
+            )}
             <Reveal>
               <div className={`grid items-center gap-8 ${p.feature.chart || !p.feature.image ? '' : 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]'}`}>
                 {p.feature.chart === 'stimuli' ? (
@@ -442,11 +502,18 @@ export function ProjectDetail({ slug, onBack, onOpen }: { slug: string; onBack: 
           <Section id="reflections" label="reflections" accent={p.accent}>
             <ul className="space-y-4">
               {s.reflections.map((r) => (
-                <li key={r} className="flex gap-4 text-[1.08rem] leading-relaxed text-ink-soft">
+                <li key={typeof r === 'string' ? r : r.title} className="flex gap-4 text-[1.08rem] leading-relaxed text-ink-soft">
                   <span className="serif-i text-[1.5rem] leading-none" style={{ color: p.accent }} aria-hidden>
                     ✦
                   </span>
-                  {r}
+                  {typeof r === 'string' ? (
+                    r
+                  ) : (
+                    <span>
+                      <span className="serif-i block text-[1.5rem] leading-tight text-ink">{r.title}</span>
+                      <span className="mt-1 block">{r.body}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
