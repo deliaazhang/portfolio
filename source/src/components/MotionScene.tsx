@@ -632,6 +632,12 @@ function Badge({ slug }: { slug: string }) {
  * While it's still, every phone shows its app's launch screen (the logo); hovering opens the app.
  * Touch screens have no hover, so there it plays while it's in the middle of the screen.
  */
+/** a still cover shown while a scene isn't playing (from the Case studies slide) */
+const COVERS: Record<string, string> = {
+  relay: 'covers/relay.webp',
+  wehappy: 'covers/wehappy.webp',
+}
+
 export function MotionScene({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState(false)
@@ -656,6 +662,16 @@ export function MotionScene({ slug }: { slug: string }) {
           <Badge slug={slug} />
         </Stage>
       </Live.Provider>
+      {COVERS[slug] && (
+        <motion.img
+          src={COVERS[slug]}
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          initial={false}
+          animate={{ opacity: playing ? 0 : 1 }}
+          transition={{ duration: 0.45, ease: soft }}
+        />
+      )}
     </div>
   )
 }

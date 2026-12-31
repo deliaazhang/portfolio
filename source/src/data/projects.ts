@@ -56,7 +56,7 @@ export const projects: Project[] = [
     overview:
       'Relay started with my mom calling mid-competition because the café’s POS stopped working, and me not being able to see her screen. You pick the fix, send a link in the chat, and your parent sees exactly what will change before they tap approve. I was the design lead on a team of 3 at BizTech KickStart 2026 and we got 2nd place!',
     thumb: 'relay/slide-01.webp',
-    hero: 'relay/phone-1.webp',
+    hero: 'relay/mom-call.webp',
     accent: '#e0681a',
     facts: [
       { label: 'built at', value: 'UBC BizTech KickStart 2026' },
@@ -91,7 +91,7 @@ export const projects: Project[] = [
       body: 'You pick the fix and send the link in the chat. Your parent sees “Help from Delia” up top, exactly what will change, and every step. Nothing changes until they tap Approve & start, there’s Ask Delia first if they’re unsure, and they can undo anytime. The link stays in the chat, so next time they can redo it without calling.',
       image: 'relay/compose-1.webp',
     },
-    workLabel: 'the work · 4 pieces',
+    workLabel: 'the work · 5 pieces',
     parts: [
       {
         title: 'Pitch deck',
@@ -109,7 +109,13 @@ export const projects: Project[] = [
         title: 'Sender flow',
         kind: 'web app',
         body: 'You type what Mom needs, check the steps Relay came up with, and send her the link in the chat she already uses.',
-        images: ['relay/compose-0.webp', 'relay/compose-2.webp'],
+        images: ['relay/new-link.webp', 'relay/compose-2.webp'],
+      },
+      {
+        title: 'The approval screen',
+        kind: 'design · trust',
+        body: '“Help from Delia” up top, because parents trust links from their own kid. Before → after up front, every step listed, and nothing changes until they tap. Unsure? Ask Delia first. And you can undo anytime.',
+        images: ['relay/approval.webp'],
       },
       {
         title: 'Parent view',
